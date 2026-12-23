@@ -1,0 +1,29 @@
+{
+  "author": "Syahmi Uzair",
+  "description": "Unofficial Malaysian government-style design skill inspired by MYDS, with anti-AI-slop discipline.",
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "myds",
+    "govtech",
+    "malaysia",
+    "design-system"
+  ],
+  "license": "MIT",
+  "name": "govstyle-my",
+  "scripts": {
+    "lint:examples": "node skills/govstyle-my/scripts/govlint.mjs examples",
+    "lint:repo": "node skills/govstyle-my/scripts/govlint.mjs .",
+    "test": "node --test scripts/govlint.test.mjs",
+    "validate": "node scripts/validate-skill.mjs",
+    "check": "node --check skills/govstyle-my/scripts/govlint.mjs && node --check scripts/validate-skill.mjs && npm run validate && npm test && npm run lint:repo"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

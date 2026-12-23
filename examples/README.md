@@ -1,0 +1,14 @@
+# Examples
+
+Both examples are standalone HTML prototypes. Open them directly in a browser.
+
+- `badan-khairat/index.html` shows community-service mode: familiar structure, the body's own identity, labelled example data, and no official government branding.
+- `sistem-laporan/index.html` shows internal-system mode: queue, guided workflow, role separation, document diff, conflict merge, evidence redaction, A4 preview, print gating, and audit timeline.
+
+Known limits, named honestly:
+
+- Colours are approximate fallback tokens, not official MYDS token imports.
+- Exports and signature recording in the report example are simulated.
+- Role switching demonstrates segregation of duties. A real system must enforce distinct user IDs on the server.
+- Changing the report period resets diff, merge, and evidence decisions in the report example, so reapproval requires fresh checks.
+- Checked in Chromium only, at 360px, 768px, 1024px, and 1280px, plus A4 PDF output for the report. Other browsers, screen readers, and physical printers are untested.

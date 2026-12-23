@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contoh sistem dalaman AJK — DEMO</title>
+<style>
+  /* Demo fallback tokens only. In a real project, import @govtechmy/myds-style
+     or copy values from a pinned official MYDS release. */
+  :root{
+    --bg-white:255 255 255; --bg-washed:248 249 250;
+    --bg-primary-50:239 246 255; --bg-primary-600:29 78 216; --bg-primary-700:30 64 175;
+    --bg-success-50:240 253 244; --bg-warning-50:255 251 235; --bg-danger-50:254 242 242;
+    --bg-warning-500:217 119 6; --bg-danger-600:220 38 38;
+    --txt-white:255 255 255; --txt-black-900:17 24 39; --txt-black-700:55 65 81; --txt-black-500:107 114 128;
+    --txt-primary:29 78 216; --txt-success:22 101 52; --txt-warning:146 64 14; --txt-danger:185 28 28;
+    --otl-divider:229 231 235; --otl-gray-200:229 231 235; --otl-gray-300:209 213 219;
+    --otl-success-200:187 247 208; --otl-warning-200:253 230 138; --otl-danger-200:254 202 202; --otl-danger-300:252 165 165;
+    --fr-primary:37 99 235;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:rgb(var(--bg-washed));color:rgb(var(--txt-black-900));font-family:Inter,system-ui,sans-serif;line-height:1.5}
+  .demo{background:#111827;color:#fff;padding:8px 18px;font-size:14px;font-weight:600;text-align:center}
+  header{background:rgb(var(--bg-white));border-bottom:1px solid rgb(var(--otl-gray-200))}
+  .bar{width:min(1280px,100% - 36px);margin:auto;padding:16px 0;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+  .brand{font-family:Poppins,Inter,sans-serif;font-weight:600;font-size:20px}
+  .brand small{display:block;font-family:Inter,sans-serif;font-weight:400;font-size:14px;color:rgb(var(--txt-black-500))}
+  nav{display:flex;gap:20px;flex-wrap:wrap}
+  nav a{color:rgb(var(--txt-black-700));text-decoration:none;font-weight:600}
+  nav a[aria-current]{color:rgb(var(--txt-primary));text-decoration:underline;text-underline-offset:6px}
+  main{width:min(1280px,100% - 36px);margin:32px auto 56px}
+  h1{font-family:Poppins,Inter,sans-serif;font-size:36px;line-height:1.22;margin:0 0 8px}
+  .lead{margin:0 0 28px;color:rgb(var(--txt-black-700));max-width:760px}
+  .queue{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:28px}
+  .card{background:#fff;border:1px solid rgb(var(--otl-gray-200));border-radius:12px;padding:22px}
+  .card h2{font-size:16px;margin:0 0 6px}
+  .count{font-family:Poppins,Inter,sans-serif;font-size:36px;font-weight:600;line-height:1.1}
+  .card p{margin:6px 0 14px;color:rgb(var(--txt-black-500));font-size:14px}
+  a{color:rgb(var(--txt-primary))}
+  .table-wrap{background:#fff;border:1px solid rgb(var(--otl-gray-200));border-radius:12px;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:700px}
+  caption{text-align:left;font-weight:600;padding:18px 20px 6px}
+  .caption-note{padding:0 20px 14px;color:rgb(var(--txt-black-500));font-size:14px}
+  th,td{padding:12px 16px;border-top:1px solid rgb(var(--otl-divider));text-align:left;vertical-align:top}
+  thead th{background:rgb(var(--bg-washed));border-top:0;color:rgb(var(--txt-black-700))}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid rgb(var(--otl-gray-200));background:rgb(var(--bg-washed));font-weight:600;white-space:nowrap}
+  .tag-warning{background:rgb(var(--bg-warning-50));border-color:rgb(var(--otl-warning-200));color:rgb(var(--txt-warning))}
+  .tag-danger{background:rgb(var(--bg-danger-50));border-color:rgb(var(--otl-danger-200));color:rgb(var(--txt-danger))}
+  .tag-success{background:rgb(var(--bg-success-50));border-color:rgb(var(--otl-success-200));color:rgb(var(--txt-success))}
+  .btn{display:inline-flex;min-height:44px;align-items:center;padding:10px 18px;border-radius:8px;background:rgb(var(--bg-primary-600));color:#fff;text-decoration:none;font-weight:600}
+  .actions{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .note{color:rgb(var(--txt-black-500));font-size:14px}
+  a:focus-visible{outline:3px solid rgb(var(--fr-primary));outline-offset:2px}
+  @media(max-width:767px){.queue{grid-template-columns:1fr;gap:18px}h1{font-size:30px}main{margin-top:24px}
+    table{min-width:0}thead{display:none}caption,tbody,tr,td{display:block}
+    tr{border-top:1px solid rgb(var(--otl-divider));padding:10px 0}td,td.num{border-top:0;padding:6px 16px;text-align:left}
+    td::before{content:attr(data-label);display:block;font-weight:600;color:rgb(var(--txt-black-500));font-size:13px}
+  }
+</style>
+</head>
+<body>
+<div class="demo">DEMO — data contoh. Bukan laman rasmi kerajaan.</div>
+<header>
+  <div class="bar">
+    <div class="brand">Sistem AJK Badan Khairat<small>Badan Khairat Kematian &amp; Kebajikan Islam — contoh</small></div>
+    <nav aria-label="Utama">
+      <a href="#" aria-current="page">Tindakan</a>
+      <a href="#">Ahli</a>
+      <a href="#">Bayaran yuran</a>
+      <a href="#">Tuntutan waris</a>
+      <a href="#">Laporan</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>Tindakan AJK</h1>
+  <p class="lead">Semak tuntutan yang menunggu dokumen, ahli dalam tempoh ihsan dan bayaran yuran yang belum disahkan. Semua nama dan jumlah di bawah ialah data contoh.</p>
+
+  <section class="queue" aria-label="Ringkasan tindakan">
+    <article class="card">
+      <h2>Tuntutan menunggu dokumen</h2>
+      <div class="count">3</div>
+      <p>Waris perlu melengkapkan bukti hubungan atau sijil kematian.</p>
+      <a href="#senarai">Semak 3 tuntutan</a>
+    </article>
+    <article class="card">
+      <h2>Ahli dalam tempoh ihsan</h2>
+      <div class="count">27</div>
+      <p>Yuran belum diterima dan status aktif akan berubah jika tiada bayaran.</p>
+      <a href="#senarai">Lihat senarai ahli</a>
+    </article>
+    <article class="card">
+      <h2>Bayaran belum disahkan</h2>
+      <div class="count">8</div>
+      <p>Bendahari perlu menyemak resit sebelum status ahli dikemas kini.</p>
+      <a href="#senarai">Sahkan bayaran</a>
+    </article>
+  </section>
+
+  <section class="table-wrap" id="senarai">
+    <table>
+      <caption>Rekod yang memerlukan tindakan<br><span class="caption-note" style="padding:0">Disusun mengikut tarikh akhir paling awal. Jumlah rekod contoh: 4.</span></caption>
+      <thead>
+        <tr><th scope="col">Rujukan</th><th scope="col">Perkara</th><th scope="col">Status</th><th scope="col">Tindakan seterusnya</th><th scope="col" class="num">Baki contoh</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Rujukan">BK-0104</td>
+          <td data-label="Perkara"><strong>Tuntutan kematian ibu ahli</strong><br>Ahmad bin Contoh</td>
+          <td data-label="Status"><span class="tag tag-warning">Menunggu dokumen</span></td>
+          <td data-label="Tindakan seterusnya">AJK semak bukti hubungan</td>
+          <td data-label="Baki contoh" class="num">—</td>
+        </tr>
+        <tr>
+          <td data-label="Rujukan">BK-0188</td>
+          <td data-label="Perkara"><strong>Yuran tahunan</strong><br>Siti binti Contoh</td>
+          <td data-label="Status"><span class="tag tag-danger">Tidak aktif</span></td>
+          <td data-label="Tindakan seterusnya">Hubungi ahli tentang tunggakan</td>
+          <td data-label="Baki contoh" class="num">RM120.00</td>
+        </tr>
+        <tr>
+          <td data-label="Rujukan">BK-0231</td>
+          <td data-label="Perkara"><strong>Bayaran yuran</strong><br>Mohd Ali Contoh</td>
+          <td data-label="Status"><span class="tag tag-warning">Belum disahkan</span></td>
+          <td data-label="Tindakan seterusnya">Bendahari sahkan resit</td>
+          <td data-label="Baki contoh" class="num">RM0.00</td>
+        </tr>
+        <tr>
+          <td data-label="Rujukan">BK-0312</td>
+          <td data-label="Perkara"><strong>Keahlian baharu</strong><br>Nur Aina Contoh</td>
+          <td data-label="Status"><span class="tag tag-success">Aktif</span></td>
+          <td data-label="Tindakan seterusnya">Tiada tindakan</td>
+          <td data-label="Baki contoh" class="num">RM0.00</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="actions">
+    <a class="btn" href="#">Rekod bayaran yuran</a>
+    <span class="note">Butang contoh ini tidak menghantar atau menyimpan apa-apa.</span>
+  </div>
+</main>
+</body>
+</html>

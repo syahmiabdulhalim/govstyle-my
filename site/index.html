@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GovStyle MY — contoh dan perbandingan</title>
+<style>
+  :root{--bg:248 249 250;--surface:255 255 255;--text:17 24 39;--muted:107 114 128;--border:229 231 235;--primary:29 78 216;--warning-bg:255 251 235;--warning-text:146 64 14;--focus:37 99 235}
+  *{box-sizing:border-box}
+  body{margin:0;background:rgb(var(--bg));color:rgb(var(--text));font-family:Inter,system-ui,sans-serif;line-height:1.5}
+  .demo{background:rgb(var(--text));color:#fff;text-align:center;padding:8px 16px;font-size:14px;font-weight:600}
+  .wrap{width:min(1120px,100% - 36px);margin:auto;padding:40px 0 64px}
+  h1,h2{font-family:Poppins,Inter,sans-serif;line-height:1.25;margin:0 0 10px}
+  h1{font-size:40px}h2{font-size:26px;margin-top:40px}
+  p{margin:0}.lead{color:rgb(var(--muted));max-width:760px;font-size:18px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+  .panel{background:rgb(var(--surface));border:1px solid rgb(var(--border));border-radius:12px;padding:24px}
+  .bad{color:rgb(var(--muted))}
+  .tag{display:inline-block;padding:3px 10px;border-radius:999px;background:rgb(var(--warning-bg));color:rgb(var(--warning-text));font-weight:600;font-size:14px}
+  .btn{display:inline-flex;min-height:44px;align-items:center;padding:10px 16px;border-radius:8px;background:rgb(var(--primary));color:#fff;text-decoration:none;font-weight:600;margin-top:16px}
+  a{color:rgb(var(--primary))}
+  a:focus-visible{outline:3px solid rgb(var(--focus));outline-offset:2px}
+  ul{padding-left:20px}
+  @media(max-width:767px){h1{font-size:32px}.grid{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">DEMO — ilustrasi dan data contoh. Bukan laman rasmi kerajaan.</div>
+<main class="wrap">
+  <h1>GovStyle MY</h1>
+  <p class="lead">Skill design gaya kerajaan Malaysia yang menolak rupa SaaS generik. Queue jelas, status ditulis penuh, peranan asing, bukti disemak, dokumen dipratonton sebelum cetak.</p>
+
+  <h2>Perbandingan arah design</h2>
+  <div class="grid">
+    <section class="panel bad" aria-labelledby="beforeTitle">
+      <h2 id="beforeTitle" style="margin-top:0">Generic SaaS</h2>
+      <p><strong>Supercharge your workflow</strong></p>
+      <ul>
+        <li>Hero besar, statistik rekaan, kad terapung.</li>
+        <li>Status hanya titik warna.</li>
+        <li>Butang “Get started” tanpa hasil yang jelas.</li>
+        <li>Tiada audit, kelulusan atau print gating.</li>
+      </ul>
+    </section>
+    <section class="panel" aria-labelledby="afterTitle">
+      <h2 id="afterTitle" style="margin-top:0">GovStyle MY</h2>
+      <p><strong>Laporan tiket bulanan · LAP-2026-12-TKT</strong></p>
+      <p style="margin-top:10px"><span class="tag">Menunggu semakan diff</span></p>
+      <ul>
+        <li>119/120 tiket dalam SLA, disahkan rekod sumber.</li>
+        <li>Penyedia, Penyemak dan Pelulus asing.</li>
+        <li>Pratonton A4 bertanda DRAF sebelum cetak.</li>
+        <li>Setiap keputusan masuk rekod audit.</li>
+      </ul>
+    </section>
+  </div>
+
+  <h2>Contoh hidup</h2>
+  <div class="grid">
+    <section class="panel">
+      <h2 style="margin-top:0">Badan Khairat</h2>
+      <p>Mode komuniti untuk AJK: ahli tempoh ihsan, yuran belum disahkan dan tuntutan menunggu dokumen.</p>
+      <a class="btn" href="../examples/badan-khairat/index.html">Buka contoh Badan Khairat</a>
+    </section>
+    <section class="panel">
+      <h2 style="margin-top:0">Sistem laporan</h2>
+      <p>Mode sistem dalaman: queue, diff, merge konflik, bukti redaksi, pratonton dokumen dan kelulusan cetak.</p>
+      <a class="btn" href="../examples/sistem-laporan/index.html">Buka contoh sistem laporan</a>
+    </section>
+  </div>
+
+  <h2>Nota jujur</h2>
+  <p>GovStyle MY ialah projek tidak rasmi yang diinspirasikan oleh MYDS. Ia bukan dibuat atau disahkan oleh GovTech Malaysia atau mana-mana agensi kerajaan, dan penggunaannya tidak membuktikan pematuhan MYDS atau SPLaSK.</p>
+</main>
+</body>
+</html>

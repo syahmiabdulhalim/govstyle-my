@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistem Laporan Klien Kerajaan — DEMO GovTech MYDS</title>
+<style>
+  /* Prototype fallback tokens, named after MYDS semantic tokens.
+     Real project: import @govtechmy/myds-style or copy values from a pinned official release. */
+  :root{
+    --bg-white:255 255 255; --bg-washed:248 249 250; --bg-primary-50:239 246 255;
+    --bg-primary-600:29 78 216; --bg-primary-700:30 64 175;
+    --bg-success-50:240 253 244; --bg-warning-50:255 251 235; --bg-danger-50:254 242 242;
+    --bg-success-600:22 163 74; --bg-warning-500:217 119 6; --bg-danger-600:220 38 38;
+    --txt-white:255 255 255; --txt-black-900:17 24 39; --txt-black-700:55 65 81; --txt-black-500:107 114 128;
+    --txt-primary:29 78 216; --txt-success:22 101 52; --txt-warning:146 64 14; --txt-danger:185 28 28;
+    --otl-divider:229 231 235; --otl-gray-200:229 231 235; --otl-gray-300:209 213 219;
+    --otl-primary-200:191 219 254; --otl-success-200:187 247 208; --otl-warning-200:253 230 138; --otl-danger-200:254 202 202;
+    --fr-primary:37 99 235;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:rgb(var(--bg-washed));color:rgb(var(--txt-black-900));font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}
+  .skip{position:absolute;left:-9999px;top:0;background:rgb(var(--bg-white));padding:10px 16px;z-index:20}
+  .skip:focus{left:12px;top:12px}
+  .demo{background:rgb(var(--txt-black-900));color:rgb(var(--bg-white));text-align:center;padding:8px 16px;font-size:14px;font-weight:600}
+  header{background:rgb(var(--bg-white));border-bottom:1px solid rgb(var(--otl-gray-200))}
+  .bar,.wrap{width:min(1280px,100% - 36px);margin-inline:auto}
+  .bar{padding:16px 0;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+  .brand{font-family:Poppins,Inter,sans-serif;font-size:20px;font-weight:600;line-height:1.25}
+  .brand small{display:block;font-family:Inter,sans-serif;font-size:14px;font-weight:400;color:rgb(var(--txt-black-500));margin-top:2px}
+  .rolebox{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+  label{font-weight:600}
+  select,input[type="text"],input[type="search"],textarea{font:inherit;color:inherit;background:rgb(var(--bg-white));border:1px solid rgb(var(--otl-gray-300));border-radius:8px;padding:10px 12px;min-height:44px}
+  .wrap{padding:32px 0 64px}
+  h1,h2,h3{font-family:Poppins,Inter,sans-serif;line-height:1.25;margin:0}
+  h1{font-size:36px;margin-bottom:8px}
+  h2{font-size:24px;margin-bottom:8px}
+  h3{font-size:18px;margin-bottom:6px}
+  p{margin:0}
+  .lead{color:rgb(var(--txt-black-700));max-width:820px;margin-bottom:24px}
+  .steps{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:0 0 24px;padding:0;list-style:none}
+  .steps li{background:rgb(var(--bg-white));border:1px solid rgb(var(--otl-gray-200));border-radius:8px;padding:12px;font-size:14px;color:rgb(var(--txt-black-500))}
+  .steps strong{display:block;color:rgb(var(--txt-black-900));font-size:15px;margin-bottom:2px}
+  .steps li.done{border-color:rgb(var(--otl-success-200));background:rgb(var(--bg-success-50))}
+  .steps li.now{border-color:rgb(var(--bg-primary-600));box-shadow:inset 0 0 0 1px rgb(var(--bg-primary-600))}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+  .span12{grid-column:span 12}.span8{grid-column:span 8}.span4{grid-column:span 4}.span6{grid-column:span 6}
+  .panel{background:rgb(var(--bg-white));border:1px solid rgb(var(--otl-gray-200));border-radius:12px;padding:24px}
+  .panel + .panel{margin-top:24px}
+  .muted{color:rgb(var(--txt-black-500))}.small{font-size:14px}
+  .toolbar{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin:18px 0}
+  .field{display:grid;gap:6px}
+  .table-wrap{border:1px solid rgb(var(--otl-gray-200));border-radius:12px;overflow:hidden;background:rgb(var(--bg-white))}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  caption{text-align:left;font-weight:600;padding:16px 18px 4px}
+  .cap-note{padding:0 18px 14px;color:rgb(var(--txt-black-500));font-size:14px}
+  th,td{padding:12px 16px;border-top:1px solid rgb(var(--otl-divider));text-align:left;vertical-align:top}
+  thead th{background:rgb(var(--bg-washed));border-top:0;color:rgb(var(--txt-black-700))}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  .tag{display:inline-flex;padding:3px 10px;border-radius:999px;border:1px solid rgb(var(--otl-gray-200));background:rgb(var(--bg-washed));font-size:14px;font-weight:600;white-space:nowrap}
+  .tag-blue{background:rgb(var(--bg-primary-50));color:rgb(var(--txt-primary));border-color:rgb(var(--otl-primary-200))}
+  .tag-success{background:rgb(var(--bg-success-50));color:rgb(var(--txt-success));border-color:rgb(var(--otl-success-200))}
+  .tag-warning{background:rgb(var(--bg-warning-50));color:rgb(var(--txt-warning));border-color:rgb(var(--otl-warning-200))}
+  .tag-danger{background:rgb(var(--bg-danger-50));color:rgb(var(--txt-danger));border-color:rgb(var(--otl-danger-200))}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid transparent;border-radius:8px;background:rgb(var(--bg-primary-600));color:rgb(var(--bg-white));font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+  .btn:hover{background:rgb(var(--bg-primary-700))}
+  .btn-secondary{background:rgb(var(--bg-white));color:rgb(var(--txt-black-900));border-color:rgb(var(--otl-gray-300))}
+  .btn-secondary:hover{background:rgb(var(--bg-washed))}
+  .btn-danger{background:rgb(var(--bg-danger-600))}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid rgb(var(--fr-primary));outline-offset:2px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+  .alert{border:1px solid rgb(var(--otl-warning-200));border-left:4px solid rgb(var(--bg-warning-500));background:rgb(var(--bg-warning-50));border-radius:8px;padding:14px 16px;margin:16px 0}
+  .alert-info{border-color:rgb(var(--otl-primary-200));border-left-color:rgb(var(--bg-primary-600));background:rgb(var(--bg-primary-50))}
+  .alert-success{border-color:rgb(var(--otl-success-200));border-left-color:rgb(var(--bg-success-600));background:rgb(var(--bg-success-50))}
+  .summary{display:grid;grid-template-columns:minmax(170px,260px) 1fr;border-top:1px solid rgb(var(--otl-divider));margin-top:16px}
+  .summary dt,.summary dd{margin:0;padding:11px 14px;border-bottom:1px solid rgb(var(--otl-divider))}
+  .summary dt{font-weight:600;color:rgb(var(--txt-black-500))}
+  .diff{border:1px solid rgb(var(--otl-gray-200));border-radius:8px;padding:18px;margin-top:16px}
+  .before-after{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+  .before,.after{border:1px solid rgb(var(--otl-divider));border-radius:8px;padding:14px;background:rgb(var(--bg-washed))}
+  .after{background:rgb(var(--bg-white))}
+  .before h4,.after h4{margin:0 0 6px;font-size:14px}
+  .evidence{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+  .shot{border:1px solid rgb(var(--otl-gray-200));border-radius:8px;overflow:hidden;background:rgb(var(--bg-white))}
+  .shot-head{padding:10px 14px;border-bottom:1px solid rgb(var(--otl-divider));font-weight:600;font-size:14px}
+  .shot-body{padding:14px;background:rgb(var(--bg-washed));font-family:ui-monospace,monospace;font-size:13px;line-height:1.7}
+  .redact{display:inline-block;background:rgb(var(--txt-black-900));color:rgb(var(--txt-black-900));border-radius:3px;padding:0 8px;user-select:none}
+  .shot-foot{padding:14px;font-size:14px}
+  .checklist{display:grid;gap:10px;margin:16px 0}
+  .checklist label{font-weight:400;display:flex;gap:10px;align-items:flex-start}
+  .checklist input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
+  .preview-shell{background:rgb(var(--otl-gray-200));border:1px solid rgb(var(--otl-gray-300));border-radius:12px;padding:24px;overflow:auto}
+  .a4{position:relative;background:rgb(var(--bg-white));width:min(760px,100%);margin:auto;padding:48px 52px;box-shadow:0 2px 6px rgba(0,0,0,.06),0 6px 24px rgba(0,0,0,.06);font-size:14px}
+  .a4 h3{font-size:22px;text-align:center;margin-bottom:4px}
+  .a4 .org{text-align:center;color:rgb(var(--txt-black-700));margin-bottom:24px}
+  .watermark{position:absolute;inset:42% 0 auto;text-align:center;font-family:Poppins,sans-serif;font-size:64px;font-weight:600;color:rgba(185,28,28,.13);transform:rotate(-18deg);pointer-events:none}
+  .sign{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:48px}
+  .sign div{border-top:1px solid rgb(var(--txt-black-900));padding-top:8px}
+  .timeline{list-style:none;margin:16px 0 0;padding:0}
+  .timeline li{border-left:3px solid rgb(var(--otl-gray-300));padding:0 0 18px 18px;position:relative}
+  .timeline li::before{content:"";position:absolute;left:-7px;top:5px;width:11px;height:11px;border-radius:50%;background:rgb(var(--bg-white));border:3px solid rgb(var(--bg-primary-600))}
+  .status-line{min-height:28px;margin:16px 0;font-weight:600}
+  footer{border-top:1px solid rgb(var(--otl-gray-200));background:rgb(var(--bg-white));padding:24px 0;color:rgb(var(--txt-black-500));font-size:14px}
+  @media(max-width:1023px){.steps{grid-template-columns:repeat(3,1fr)}.span8,.span4,.span6{grid-column:span 12}.evidence{grid-template-columns:1fr}}
+  @media(max-width:767px){
+    .wrap{padding-top:24px}h1{font-size:30px}.rolebox .field{min-width:0;max-width:100%}.rolebox select{width:100%}.steps{grid-template-columns:1fr 1fr;gap:10px}
+    .panel{padding:18px}.before-after{grid-template-columns:1fr}.summary{grid-template-columns:1fr}
+    .summary dt{padding-bottom:2px;border-bottom:0}.summary dd{padding-top:2px}
+    table{min-width:0}thead{display:none}tbody,tr,td{display:block;width:100%}
+    tr{border-top:1px solid rgb(var(--otl-divider));padding:10px 0}td{border-top:0;padding:6px 16px}
+    td::before{content:attr(data-label);display:block;font-weight:600;color:rgb(var(--txt-black-500));font-size:13px}
+    .a4{padding:32px 22px}.sign{grid-template-columns:1fr;gap:36px}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  @media print{
+    @page{size:A4;margin:0}
+    .skip,.wrap>:not(:has(.a4)),.panel:has(.a4)>:not(.preview-shell){display:none!important}
+    .panel:has(.a4){border:0;padding:0;margin:0}
+    .a4::before{content:"DEMO: dokumen contoh, bukan rekod rasmi";display:block;margin-bottom:16px;text-align:center;font-weight:600}
+    body{background:rgb(var(--bg-white))}.demo,header,.no-print,footer{display:none!important}
+    .wrap{width:100%;padding:0}.preview-shell{border:0;background:rgb(var(--bg-white));padding:0;overflow:visible}
+    .a4{box-shadow:none;width:100%;padding:12mm}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Langkau ke kandungan utama</a>
+<div class="demo">DEMO — semua organisasi, nama, nombor dan dokumen ialah contoh. Bukan laman rasmi kerajaan.</div>
+<header>
+  <div class="bar">
+    <div class="brand">Sistem Laporan Projek
+      <small>Syarikat contoh kepada klien kerajaan contoh · Persekitaran demo</small>
+    </div>
+    <div class="rolebox">
+      <div class="field">
+        <label for="role">Peranan semasa</label>
+        <select id="role">
+          <option value="maker">Penyedia laporan</option>
+          <option value="checker" selected>Penyemak</option>
+          <option value="approver">Pelulus cetakan</option>
+          <option value="client">Klien untuk semakan dan tandatangan</option>
+        </select>
+      </div>
+      <span class="tag tag-blue" id="roleTag">Penyemak</span>
+      <span class="small muted" style="flex-basis:100%">Mod persona demo: seorang pengguna bertukar peranan untuk tunjuk workflow. Sistem sebenar mesti enforce ID pengguna berbeza di server.</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <h1>Laporan yang memerlukan tindakan</h1>
+  <p class="lead">Semak perubahan dokumen, sahkan bukti, pratonton format akhir dan luluskan cetakan mengikut peranan. Penyedia tidak boleh meluluskan laporan sendiri.</p>
+
+  <ol class="steps" aria-label="Langkah workflow">
+    <li class="done"><strong>1. Pilih laporan</strong>Queue di bawah</li>
+    <li class="now" id="stepDiff"><strong>2. Semak diff</strong>Terima atau tolak perubahan</li>
+    <li id="stepEvidence"><strong>3. Sahkan bukti</strong>Server, database, software</li>
+    <li id="stepPreview"><strong>4. Pratonton dokumen</strong>Format sebelum cetak</li>
+    <li id="stepApprove"><strong>5. Lulus untuk cetak</strong>Pelulus berasingan</li>
+    <li id="stepSign"><strong>6. Cetak dan tandatangan</strong>Versi aktif sahaja</li>
+  </ol>
+
+  <p class="status-line" id="statusLine" aria-live="polite">Peranan Penyemak: semak diff dan bukti. Butang kelulusan cetakan dikunci untuk peranan ini.</p>
+
+  <section class="panel" aria-labelledby="queueTitle">
+    <h2 id="queueTitle">Queue laporan</h2>
+    <p class="muted">Jumlah rekod contoh: <strong id="queueCount">4</strong>. Tapis ikut status atau cari nombor rujukan.</p>
+    <div class="toolbar">
+      <div class="field">
+        <label for="filterStatus">Status</label>
+        <select id="filterStatus">
+          <option value="">Semua status</option>
+          <option>Menunggu semakan diff</option>
+          <option>Menunggu bukti</option>
+          <option>Menunggu kelulusan cetakan</option>
+          <option>Siap ditandatangan</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="searchRef">Cari rujukan</label>
+        <input id="searchRef" type="search" placeholder="Contoh: LAP-2026-12">
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>Laporan tiket dan kehadiran<br><span class="cap-note" style="padding:0">Data contoh untuk prototaip.</span></caption>
+        <thead><tr>
+          <th scope="col">Rujukan</th><th scope="col">Laporan</th><th scope="col">Tempoh</th>
+          <th scope="col">Status</th><th scope="col">Pemilik tindakan</th><th scope="col">Tindakan seterusnya</th>
+        </tr></thead>
+        <tbody id="queueBody">
+          <tr data-status="Menunggu semakan diff" data-ref="LAP-2026-12-TKT">
+            <td data-label="Rujukan">LAP-2026-12-TKT</td>
+            <td data-label="Laporan"><strong>Laporan tiket bulanan</strong><br><span class="muted">Projek contoh A · Versi 4</span></td>
+            <td data-label="Tempoh">1–31 Dis 2026</td>
+            <td data-label="Status"><span class="tag tag-warning">Menunggu semakan diff</span></td>
+            <td data-label="Pemilik tindakan">Penyemak</td>
+            <td data-label="Tindakan seterusnya"><a href="#detail">Semak 3 perubahan</a></td>
+          </tr>
+          <tr data-status="Menunggu bukti" data-ref="LAP-2026-12-HDR">
+            <td data-label="Rujukan">LAP-2026-12-HDR</td>
+            <td data-label="Laporan"><strong>Laporan kehadiran bulanan</strong><br><span class="muted">Projek contoh A · Versi 2</span></td>
+            <td data-label="Tempoh">1–31 Dis 2026</td>
+            <td data-label="Status"><span class="tag tag-warning">Menunggu bukti</span></td>
+            <td data-label="Pemilik tindakan">Penyedia</td>
+            <td data-label="Tindakan seterusnya">Lengkapkan PDF kehadiran</td>
+          </tr>
+          <tr data-status="Menunggu kelulusan cetakan" data-ref="LAP-2026-W50-TKT">
+            <td data-label="Rujukan">LAP-2026-W50-TKT</td>
+            <td data-label="Laporan"><strong>Laporan tiket mingguan</strong><br><span class="muted">Projek contoh B · Versi 3</span></td>
+            <td data-label="Tempoh">7–13 Dis 2026</td>
+            <td data-label="Status"><span class="tag tag-blue">Menunggu kelulusan cetakan</span></td>
+            <td data-label="Pemilik tindakan">Pelulus</td>
+            <td data-label="Tindakan seterusnya">Semak pratonton akhir</td>
+          </tr>
+          <tr data-status="Siap ditandatangan" data-ref="LAP-2026-11-TKT">
+            <td data-label="Rujukan">LAP-2026-11-TKT</td>
+            <td data-label="Laporan"><strong>Laporan tiket bulanan</strong><br><span class="muted">Projek contoh A · Versi akhir</span></td>
+            <td data-label="Tempoh">1–30 Nov 2026</td>
+            <td data-label="Status"><span class="tag tag-success">Siap ditandatangan</span></td>
+            <td data-label="Pemilik tindakan">Tiada</td>
+            <td data-label="Tindakan seterusnya">Lihat rekod audit</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" id="emptyQueue" hidden>Tiada laporan sepadan dengan tapisan ini. Kosongkan carian atau pilih semua status.</p>
+  </section>
+
+  <section class="panel" id="detail" aria-labelledby="detailTitle" style="margin-top:24px">
+    <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:start">
+      <div>
+        <h2 id="detailTitle">Laporan tiket bulanan · LAP-2026-12-TKT</h2>
+        <p class="muted">Projek contoh A · Template organisasi contoh versi 7 · Dokumen versi <strong id="docVersion">4</strong></p>
+      </div>
+      <span class="tag tag-warning" id="reportStatus">Menunggu semakan diff</span>
+    </div>
+
+    <dl class="summary">
+      <dt>Tempoh laporan</dt><dd id="periodText">1–31 Disember 2026</dd>
+      <dt>Data setakat</dt><dd>31 Disember 2026, 11.59 malam</dd>
+      <dt>Tarikh dijana</dt><dd>2 Januari 2027, 9.14 pagi (contoh)</dd>
+      <dt>Tarikh semakan</dt><dd id="reviewDate">Belum selesai</dd>
+      <dt>Kelulusan cetakan</dt><dd id="approvalDate">Belum diluluskan</dd>
+      <dt>Cetak / tandatangan</dt><dd id="printSignDate">Belum dicetak · Belum ditandatangan</dd>
+      <dt>Hash dokumen</dt><dd><code id="hashText">sha256: contoh-9f2c…a41d</code></dd>
+    </dl>
+
+    <div class="alert alert-info">
+      <strong>Tarikh tidak boleh dibackdate.</strong>
+      Tukar tempoh semasa draf akan jana versi baharu dan kira semula KPI. Jika sudah lulus untuk cetak, kelulusan itu terbatal. Jika sudah ditandatangan, perubahan hanya melalui addendum.
+    </div>
+
+    <div class="toolbar">
+      <div class="field">
+        <label for="newPeriod">Tukar tempoh laporan</label>
+        <select id="newPeriod">
+          <option value="1–31 Disember 2026">1–31 Disember 2026</option>
+          <option value="1–30 November 2026">1–30 November 2026</option>
+          <option value="1 Januari–31 Disember 2026">1 Januari–31 Disember 2026</option>
+        </select>
+      </div>
+      <div class="field" style="flex:1;min-width:240px">
+        <label for="periodReason">Sebab perubahan</label>
+        <input id="periodReason" type="text" placeholder="Contoh: klien minta laporan tahunan">
+      </div>
+      <button class="btn btn-secondary" id="changePeriod" type="button">Jana versi baharu</button>
+    </div>
+    <p class="small muted" id="periodHelp">Hanya Penyedia boleh tukar tempoh. Sebab wajib diisi dan akan masuk rekod audit.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="diffTitle">
+    <h2 id="diffTitle">Semak perubahan dokumen</h2>
+    <p class="muted">Fail DOCX yang dimuat naik menjadi versi baharu, bukan timpa versi lama. Nombor yang diedit dalam dokumen tidak diterima tanpa semakan rekod sumber.</p>
+
+    <article class="diff" data-diff="sla">
+      <h3>Perubahan 1: jumlah tiket selesai dalam SLA</h3>
+      <div class="before-after">
+        <div class="before"><h4>Rekod sumber disahkan</h4><p><strong>119 daripada 120</strong> tiket selesai dalam SLA.</p></div>
+        <div class="after"><h4>DOCX dimuat naik klien contoh</h4><p><strong>120 daripada 120</strong> tiket selesai dalam SLA.</p></div>
+      </div>
+      <div class="alert"><strong>Cross-check gagal.</strong> Satu tiket direkodkan lewat dalam sistem sumber. Perubahan nombor ini tidak boleh diterima dalam demo ini.</div>
+      <div class="actions">
+        <button class="btn" type="button" disabled title="Nombor tidak disahkan oleh rekod sumber">Terima 120/120</button>
+        <button class="btn btn-secondary diff-action" type="button" data-action="Tolak perubahan SLA dan kekalkan 119/120">Tolak dan kekalkan 119/120</button>
+        <span class="small muted diff-result">Belum diputuskan</span>
+      </div>
+    </article>
+
+    <article class="diff" data-diff="summary">
+      <h3>Perubahan 2: ringkasan eksekutif sudah lapuk</h3>
+      <div class="before-after">
+        <div class="before"><h4>Teks versi 3</h4><p>Sebanyak <strong>118 daripada 120</strong> tiket selesai dalam SLA.</p></div>
+        <div class="after"><h4>Cadangan sistem selepas cross-check</h4><p>Sebanyak <strong>119 daripada 120</strong> tiket selesai dalam SLA.</p></div>
+      </div>
+      <p class="small muted">Sistem kesan ringkasan ini tidak sepadan dengan angka SLA yang disahkan.</p>
+      <div class="actions">
+        <button class="btn diff-action" type="button" data-action="Terima pembetulan ringkasan kepada 119/120">Terima pembetulan 119/120</button>
+        <button class="btn btn-secondary diff-action" type="button" data-action="Tolak pembetulan ringkasan">Tolak perubahan</button>
+        <span class="small muted diff-result">Belum diputuskan</span>
+      </div>
+    </article>
+
+    <article class="diff" data-diff="template">
+      <h3>Perubahan 3: keutamaan format klien</h3>
+      <div class="before-after">
+        <div class="before"><h4>Template semasa</h4><p>Tajuk laporan di tengah, jadual ringkasan selepas perenggan pengenalan.</p></div>
+        <div class="after"><h4>Keutamaan klien contoh</h4><p>Tajuk di kiri, jadual ringkasan terus selepas tajuk, nombor rujukan di kaki halaman.</p></div>
+      </div>
+      <p class="small muted">Jika diterima, keutamaan ini disimpan pada profil template projek untuk laporan seterusnya.</p>
+      <div class="actions">
+        <button class="btn diff-action" type="button" data-action="Terima keutamaan format dan simpan pada template projek">Terima dan simpan keutamaan</button>
+        <button class="btn btn-secondary diff-action" type="button" data-action="Tolak keutamaan format">Tolak perubahan</button>
+        <span class="small muted diff-result">Belum diputuskan</span>
+      </div>
+    </article>
+
+    <article class="diff">
+      <h3>Konflik muat naik: dua fail berdasarkan versi 3</h3>
+      <p class="muted">Pilih nilai yang akan masuk versi gabungan. Pilihan dan sebabnya direkodkan, fail asal tidak dipadam.</p>
+      <div class="before-after">
+        <div class="before"><h4>Fail A contoh</h4><p>Kehadiran disahkan: <strong>42 orang</strong></p></div>
+        <div class="after"><h4>Fail B contoh</h4><p>Kehadiran disahkan: <strong>43 orang</strong></p></div>
+      </div>
+      <fieldset style="border:0;padding:0;margin:0">
+        <legend><strong>Nilai untuk versi gabungan</strong></legend>
+        <div class="checklist">
+          <label><input type="radio" name="mergeChoice" value="42 orang daripada Fail A, sepadan rekod sumber"> 42 orang daripada Fail A, sepadan rekod sumber</label>
+          <label><input type="radio" name="mergeChoice" value="43 orang daripada Fail B"> 43 orang daripada Fail B</label>
+          <label><input type="radio" name="mergeChoice" value="42 orang daripada rekod sumber"> 42 orang terus daripada rekod sumber</label>
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button class="btn" id="mergeBtn" type="button">Sahkan gabungan</button>
+        <span class="small muted" id="mergeResult">Belum digabungkan</span>
+      </div>
+    </article>
+  </section>
+
+  <section class="panel" aria-labelledby="evidenceTitle">
+    <h2 id="evidenceTitle">Bukti keadaan server, database dan software</h2>
+    <p class="muted">Screenshot ialah bukti sokongan, bukan bukti tunggal. Setiap bukti ada masa tangkapan, sumber, hash dan status redaksi. Bukti baharu menjadi versi baharu.</p>
+
+    <div class="evidence">
+      <article class="shot">
+        <div class="shot-head">EVD-SRV-001 · Server contoh</div>
+        <div class="shot-body">Status: Beroperasi<br>Uptime: 99.9% (contoh)<br>CPU: 38% · RAM: 61%<br>Host: <span class="redact">disembunyikan</span><br>IP dalaman: <span class="redact">disembunyikan</span></div>
+        <div class="shot-foot">Ditangkap 31 Dis 2026, 11.40 malam<br><code>sha256: contoh-srv-81ab</code><br><span class="tag tag-warning evidence-tag">Belum disahkan</span></div>
+      </article>
+      <article class="shot">
+        <div class="shot-head">EVD-DB-001 · Database contoh</div>
+        <div class="shot-body">Status: Beroperasi<br>Sambungan aktif: 24<br>Backup terakhir: Berjaya<br>Pengguna: <span class="redact">disembunyikan</span><br>Token: <span class="redact">disembunyikan</span></div>
+        <div class="shot-foot">Ditangkap 31 Dis 2026, 11.42 malam<br><code>sha256: contoh-db-42cd</code><br><span class="tag tag-warning evidence-tag">Belum disahkan</span></div>
+      </article>
+      <article class="shot">
+        <div class="shot-head">EVD-SW-001 · Software contoh</div>
+        <div class="shot-body">Sistem operasi: Kemas kini<br>Web server: Beroperasi<br>Runtime: Versi disokong<br>Antivirus: Aktif<br>URL admin: <span class="redact">disembunyikan</span></div>
+        <div class="shot-foot">Ditangkap 31 Dis 2026, 11.45 malam<br><code>sha256: contoh-sw-77ef</code><br><span class="tag tag-warning evidence-tag">Belum disahkan</span></div>
+      </article>
+    </div>
+
+    <fieldset style="border:0;padding:0;margin:20px 0 0">
+      <legend><strong>Senarai semak redaksi wajib</strong></legend>
+      <div class="checklist">
+        <label><input type="checkbox" class="redact-check"> IP dalaman, hostname dan URL admin telah disembunyikan.</label>
+        <label><input type="checkbox" class="redact-check"> Username, token dan kata laluan tidak kelihatan.</label>
+        <label><input type="checkbox" class="redact-check"> Masa tangkapan berada dalam tempoh laporan dan hash tidak duplicate.</label>
+      </div>
+    </fieldset>
+    <div class="actions">
+      <button class="btn" id="verifyEvidence" type="button" disabled>Sahkan 3 bukti</button>
+      <span class="small muted" id="evidenceHelp">Lengkapkan senarai semak redaksi dahulu. Hanya Penyemak boleh sahkan bukti.</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="previewTitle">
+    <h2 id="previewTitle">Pratonton dokumen sebelum cetak</h2>
+    <p class="muted">Klien semak format pada pratonton ini sebelum hardcopy dicetak. Selagi belum lulus untuk cetak, dokumen ditanda DRAF.</p>
+    <div class="preview-shell" style="margin-top:18px">
+      <article class="a4" id="printPreview" aria-label="Pratonton laporan A4 contoh">
+        <div class="watermark" id="watermark">DRAF</div>
+        <h3>Laporan Tiket Bulanan</h3>
+        <p class="org">Projek contoh A · Organisasi contoh<br>Rujukan LAP-2026-12-TKT · Versi <span id="previewVersion">4</span></p>
+        <dl class="summary">
+          <dt>Tempoh laporan</dt><dd id="previewPeriod">1–31 Disember 2026</dd>
+          <dt>Data setakat</dt><dd>31 Disember 2026, 11.59 malam</dd>
+          <dt>Tarikh dijana</dt><dd>2 Januari 2027 (contoh)</dd>
+          <dt>Status dokumen</dt><dd id="previewStatus">Draf untuk semakan</dd>
+        </dl>
+        <h3 style="text-align:left;margin-top:28px;font-size:18px">Ringkasan prestasi</h3>
+        <p>Sebanyak <strong>119 daripada 120</strong> tiket contoh selesai dalam SLA. Satu tiket lewat direkodkan dan tindakan susulan dinyatakan dalam lampiran contoh.</p>
+        <div class="table-wrap" style="margin-top:16px">
+          <table>
+            <caption>Petunjuk utama contoh</caption>
+            <thead><tr><th scope="col">Petunjuk</th><th scope="col" class="num">Jumlah</th><th scope="col">Catatan</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Petunjuk">Tiket diterima</td><td data-label="Jumlah" class="num">120</td><td data-label="Catatan">Rekod sumber contoh</td></tr>
+              <tr><td data-label="Petunjuk">Selesai dalam SLA</td><td data-label="Jumlah" class="num">119</td><td data-label="Catatan">Disahkan penyemak</td></tr>
+              <tr><td data-label="Petunjuk">Lewat</td><td data-label="Jumlah" class="num">1</td><td data-label="Catatan">Tindakan susulan dilampirkan</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sign">
+          <div>Disediakan oleh<br><strong>Penyedia contoh</strong><br>Tarikh: __________</div>
+          <div>Disahkan oleh klien contoh<br><strong>Nama dan jawatan</strong><br>Tarikh: __________</div>
+        </div>
+        <p class="small muted" style="margin-top:36px">Muka surat 1 daripada 1 dalam pratonton demo · Hash <span id="previewHash">contoh-9f2c…a41d</span></p>
+      </article>
+    </div>
+
+    <div class="alert" id="approvalAlert">
+      <strong>Belum boleh cetak versi rasmi.</strong>
+      Selesaikan diff, gabungan konflik dan pengesahan bukti, kemudian Pelulus berasingan luluskan cetakan.
+    </div>
+    <div class="actions no-print">
+      <button class="btn" id="approvePrint" type="button" disabled>Luluskan untuk cetak</button>
+      <button class="btn btn-secondary" id="printBtn" type="button" disabled>Cetak versi diluluskan</button>
+      <button class="btn btn-secondary" id="signBtn" type="button" disabled>Rekod tandatangan klien (simulasi)</button>
+    </div>
+    <div class="actions no-print" aria-label="Eksport simulasi">
+      <button class="btn btn-secondary export-btn" type="button" data-format="PDF">Eksport PDF (simulasi)</button>
+      <button class="btn btn-secondary export-btn" type="button" data-format="DOCX">Eksport DOCX (simulasi)</button>
+      <button class="btn btn-secondary export-btn" type="button" data-format="PNG">Eksport PNG (simulasi)</button>
+      <button class="btn btn-secondary export-btn" type="button" data-format="Excel">Eksport Excel (simulasi)</button>
+    </div>
+    <p class="small muted no-print">Butang eksport dalam demo ini hanya merekod simulasi dalam audit. Tiada fail sebenar dihasilkan dan tiada data dihantar ke mana-mana.</p>
+  </section>
+
+  <section class="panel no-print" aria-labelledby="auditTitle">
+    <h2 id="auditTitle">Rekod audit</h2>
+    <p class="muted">Setiap keputusan dalam demo ini ditambah di sini dengan peranan semasa.</p>
+    <ol class="timeline" id="auditList">
+      <li><strong>Sistem menjana versi 4</strong><br><span class="muted small">2 Jan 2027, 9.14 pagi · Data contoh · Hash <span id="previewHash">contoh-9f2c…a41d</span></span></li>
+      <li><strong>Klien contoh memuat naik DOCX pembetulan</strong><br><span class="muted small">2 Jan 2027, 10.02 pagi · Fail menjadi versi semakan, versi asal kekal</span></li>
+      <li><strong>Cross-check kesan angka ringkasan lapuk</strong><br><span class="muted small">2 Jan 2027, 10.03 pagi · 118/120 tidak sepadan rekod sumber 119/120</span></li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="bar" style="padding:0">
+    <p>Prototaip mode sistem dalaman ikut skill govstyle-my. Warna ialah fallback token anggaran untuk demo, bukan pengesahan pematuhan MYDS atau SPLaSK.</p>
+    <p>Data contoh sahaja · Tiada sambungan ke server, database atau sistem tiket sebenar</p>
+  </div>
+</footer>
+<script>
+  const state = {
+    role: 'checker',
+    diffsDone: new Set(),
+    merged: false,
+    evidenceVerified: false,
+    approved: false,
+    printed: false,
+    signed: false,
+    version: 4
+  };
+  const roleNames = {maker:'Penyedia laporan', checker:'Penyemak', approver:'Pelulus cetakan', client:'Klien'};
+  const $ = (id) => document.getElementById(id);
+
+  function nowText(){
+    return new Intl.DateTimeFormat('ms-MY',{dateStyle:'medium',timeStyle:'short'}).format(new Date());
+  }
+  function setStatus(text){ $('statusLine').textContent = text; }
+  function audit(action){
+    const li = document.createElement('li');
+    li.innerHTML = '<strong></strong><br><span class="muted small"></span>';
+    li.querySelector('strong').textContent = action;
+    li.querySelector('span').textContent = nowText() + ' · Peranan: ' + roleNames[state.role] + ' · Demo';
+    $('auditList').prepend(li);
+  }
+  function readyForApproval(){
+    return state.diffsDone.size === 3 && state.merged && state.evidenceVerified && !state.approved;
+  }
+  function refresh(){
+    $('roleTag').textContent = roleNames[state.role];
+    document.querySelectorAll('.diff-action').forEach(btn => {
+      const card = btn.closest('.diff');
+      const done = card.querySelector('.diff-result').textContent !== 'Belum diputuskan';
+      btn.disabled = done || state.role !== 'checker';
+      btn.title = state.role !== 'checker' ? 'Hanya Penyemak boleh putuskan diff' : '';
+    });
+    $('mergeBtn').disabled = state.merged || state.role !== 'checker';
+    const allRedacted = [...document.querySelectorAll('.redact-check')].every(x => x.checked);
+    $('verifyEvidence').disabled = state.evidenceVerified || !allRedacted || state.role !== 'checker';
+    $('evidenceHelp').textContent = state.evidenceVerified
+      ? '3 bukti telah disahkan dalam demo ini.'
+      : (!allRedacted ? 'Lengkapkan senarai semak redaksi dahulu. Hanya Penyemak boleh sahkan bukti.'
+        : (state.role !== 'checker' ? 'Senarai semak lengkap. Tukar peranan kepada Penyemak untuk sahkan bukti.' : 'Senarai semak lengkap. Penyemak boleh sahkan bukti.'));
+    $('changePeriod').disabled = state.role !== 'maker' || state.signed;
+    $('periodHelp').textContent = state.signed
+      ? 'Laporan sudah ditandatangan dalam simulasi. Tempoh tidak boleh ditukar, gunakan addendum.'
+      : (state.role !== 'maker' ? 'Hanya Penyedia boleh tukar tempoh. Sebab wajib diisi dan akan masuk rekod audit.' : 'Penyedia boleh jana versi baharu. Kelulusan cetakan sedia ada akan terbatal.');
+    $('approvePrint').disabled = !(readyForApproval() && state.role === 'approver');
+    $('printBtn').disabled = !(state.approved && !state.printed && (state.role === 'maker' || state.role === 'approver'));
+    $('signBtn').disabled = !(state.printed && !state.signed && state.role === 'client');
+
+    $('stepDiff').className = state.diffsDone.size === 3 && state.merged ? 'done' : 'now';
+    $('stepEvidence').className = state.evidenceVerified ? 'done' : (state.diffsDone.size === 3 && state.merged ? 'now' : '');
+    $('stepPreview').className = readyForApproval() || state.approved ? 'done' : '';
+    $('stepApprove').className = state.approved ? 'done' : (readyForApproval() ? 'now' : '');
+    $('stepSign').className = state.signed ? 'done' : (state.approved ? 'now' : '');
+
+    if(state.signed){
+      $('reportStatus').textContent = 'Siap ditandatangan (simulasi)';
+      $('reportStatus').className = 'tag tag-success';
+    } else if(state.approved){
+      $('reportStatus').textContent = 'Diluluskan untuk cetak';
+      $('reportStatus').className = 'tag tag-success';
+    } else if(readyForApproval()){
+      $('reportStatus').textContent = 'Menunggu kelulusan cetakan';
+      $('reportStatus').className = 'tag tag-blue';
+      $('approvalAlert').className = 'alert alert-info';
+      $('approvalAlert').innerHTML = '<strong>Semakan selesai.</strong> Tukar peranan kepada Pelulus cetakan untuk luluskan versi ini. Penyedia dan Penyemak tidak boleh luluskan sendiri.';
+    }
+  }
+
+  $('role').addEventListener('change', (event) => {
+    state.role = event.target.value;
+    const messages = {
+      maker:'Peranan Penyedia: boleh tukar tempoh dan cetak selepas diluluskan. Tidak boleh putuskan diff atau luluskan laporan sendiri.',
+      checker:'Peranan Penyemak: semak diff, gabungan konflik dan bukti. Butang kelulusan cetakan dikunci untuk peranan ini.',
+      approver:'Peranan Pelulus: hanya luluskan cetakan selepas diff, gabungan dan bukti selesai.',
+      client:'Peranan Klien: semak pratonton format. Rekod tandatangan hanya aktif selepas versi diluluskan dicetak.'
+    };
+    setStatus(messages[state.role]);
+    refresh();
+  });
+
+  function filterQueue(){
+    const status = $('filterStatus').value;
+    const query = $('searchRef').value.trim().toLowerCase();
+    let visible = 0;
+    document.querySelectorAll('#queueBody tr').forEach(row => {
+      const show = (!status || row.dataset.status === status) && (!query || row.dataset.ref.toLowerCase().includes(query));
+      row.hidden = !show;
+      if(show) visible++;
+    });
+    $('queueCount').textContent = visible;
+    $('emptyQueue').hidden = visible !== 0;
+  }
+  $('filterStatus').addEventListener('change', filterQueue);
+  $('searchRef').addEventListener('input', filterQueue);
+
+  document.querySelectorAll('.diff-action').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.diff');
+      state.diffsDone.add(card.dataset.diff);
+      card.querySelector('.diff-result').textContent = 'Diputuskan: ' + btn.dataset.action;
+      audit(btn.dataset.action);
+      setStatus('Keputusan diff direkodkan. ' + state.diffsDone.size + ' daripada 3 perubahan selesai.');
+      if(state.diffsDone.size === 3) $('reviewDate').textContent = nowText() + ' (demo)';
+      refresh();
+    });
+  });
+
+  $('mergeBtn').addEventListener('click', () => {
+    const choice = document.querySelector('input[name="mergeChoice"]:checked');
+    if(!choice){ setStatus('Pilih nilai gabungan dahulu sebelum sahkan.'); return; }
+    state.merged = true;
+    $('mergeResult').textContent = 'Digabungkan: ' + choice.value;
+    audit('Sahkan gabungan konflik: ' + choice.value);
+    setStatus('Gabungan konflik direkodkan. Fail asal kekal dalam sejarah versi.');
+    refresh();
+  });
+
+  document.querySelectorAll('.redact-check').forEach(box => box.addEventListener('change', refresh));
+  $('verifyEvidence').addEventListener('click', () => {
+    state.evidenceVerified = true;
+    document.querySelectorAll('.evidence-tag').forEach(tag => {
+      tag.textContent = 'Disahkan';
+      tag.className = 'tag tag-success evidence-tag';
+    });
+    audit('Sahkan 3 bukti server, database dan software selepas semakan redaksi');
+    setStatus('Bukti disahkan. Pratonton dokumen sedia untuk kelulusan cetakan apabila semua diff selesai.');
+    refresh();
+  });
+
+  $('changePeriod').addEventListener('click', () => {
+    const reason = $('periodReason').value.trim();
+    if(!reason){ setStatus('Isi sebab perubahan tempoh dahulu. Sebab itu akan masuk rekod audit.'); $('periodReason').focus(); return; }
+    state.version += 1;
+    state.approved = false;
+    state.printed = false;
+    state.diffsDone.clear();
+    state.merged = false;
+    state.evidenceVerified = false;
+    document.querySelectorAll('.diff-result').forEach(el => { el.textContent = 'Belum diputuskan'; });
+    document.querySelectorAll('input[name="mergeChoice"]').forEach(el => { el.checked = false; });
+    $('mergeResult').textContent = 'Belum digabungkan';
+    document.querySelectorAll('.redact-check').forEach(el => { el.checked = false; });
+    document.querySelectorAll('.evidence-tag').forEach(tag => {
+      tag.textContent = 'Belum disahkan';
+      tag.className = 'tag tag-warning evidence-tag';
+    });
+    $('reviewDate').textContent = 'Belum selesai';
+    $('reportStatus').textContent = 'Menunggu semakan diff';
+    $('reportStatus').className = 'tag tag-warning';
+    const hash = 'contoh-' + state.version + 'f2c…a41d';
+    $('hashText').textContent = 'sha256: ' + hash;
+    $('previewHash').textContent = hash;
+    $('docVersion').textContent = state.version;
+    $('previewVersion').textContent = state.version;
+    $('periodText').textContent = $('newPeriod').value;
+    $('previewPeriod').textContent = $('newPeriod').value;
+    $('approvalDate').textContent = 'Belum diluluskan';
+    $('printSignDate').textContent = 'Belum dicetak · Belum ditandatangan';
+    $('watermark').textContent = 'DRAF';
+    $('previewStatus').textContent = 'Draf untuk semakan';
+    $('approvalAlert').className = 'alert';
+    $('approvalAlert').innerHTML = '<strong>Versi baharu dijana.</strong> Diff, gabungan, bukti dan kelulusan cetakan sebelumnya telah direset. Semua semakan perlu dibuat semula.';
+    audit('Jana versi ' + state.version + ' untuk tempoh ' + $('newPeriod').value + '. Sebab: ' + reason);
+    setStatus('Versi ' + state.version + ' dijana dalam demo. Diff, gabungan dan bukti telah direset. KPI dianggap dikira semula dan semua semakan perlu dibuat semula.');
+    refresh();
+  });
+
+  $('approvePrint').addEventListener('click', () => {
+    state.approved = true;
+    $('approvalDate').textContent = nowText() + ' oleh Pelulus contoh';
+    $('watermark').textContent = 'LULUS CETAK';
+    $('previewStatus').textContent = 'Diluluskan untuk cetak';
+    $('approvalAlert').className = 'alert alert-success';
+    $('approvalAlert').innerHTML = '<strong>Diluluskan untuk cetak.</strong> Hanya versi ' + state.version + ' ini aktif untuk cetakan dan tandatangan.';
+    audit('Luluskan versi ' + state.version + ' untuk cetak');
+    setStatus('Versi ' + state.version + ' diluluskan untuk cetak. Tukar kepada Penyedia atau Pelulus untuk cetak.');
+    refresh();
+  });
+
+  $('printBtn').addEventListener('click', () => {
+    state.printed = true;
+    $('printSignDate').textContent = 'Dicetak ' + nowText() + ' · Belum ditandatangan';
+    audit('Cetak versi ' + state.version + ' yang diluluskan');
+    setStatus('Cetakan direkodkan. Tukar peranan kepada Klien untuk rekod tandatangan simulasi.');
+    refresh();
+    window.print();
+  });
+
+  $('signBtn').addEventListener('click', () => {
+    state.signed = true;
+    $('printSignDate').textContent += ' · Ditandatangan ' + nowText() + ' (simulasi)';
+    $('previewStatus').textContent = 'Ditandatangan (simulasi)';
+    audit('Rekod tandatangan klien untuk versi ' + state.version + ' (simulasi)');
+    setStatus('Tandatangan simulasi direkodkan. Perubahan selepas ini hanya melalui addendum.');
+    refresh();
+  });
+
+  document.querySelectorAll('.export-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      audit('Eksport ' + btn.dataset.format + ' disimulasi untuk versi ' + state.version);
+      setStatus('Eksport ' + btn.dataset.format + ' hanya disimulasi dalam demo ini. Tiada fail sebenar dihasilkan.');
+    });
+  });
+
+  refresh();
+</script>
+</body>
+</html>
