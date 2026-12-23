@@ -71,7 +71,7 @@ Craft detail that should be answered, but never blocks a ship on its own.
 
 - Poppins headings and Inter body text, with body text at 16px for public use and no smaller than 14px in dense internal tables. Load the font files. A family that is only named falls back to the system font on most office computers.
 - Content caps at 1280px on the MYDS 12-8-4 grid. Long reading text caps at 640px.
-- Semantic colour tokens drive the interface. No guessed official blue. In community mode the accent comes from the body's own identity, not a default blue.
+- Semantic colour tokens drive the interface. No guessed official blue. Take values from `assets/myds-tokens.css` or the official package. In community mode use the body's own accent when it has one, otherwise MYDS primary.
 - Corners stay within 4px to 14px. Borders and spacing carry hierarchy before shadows do.
 - Headings, filters, tables, forms, and buttons share alignment edges and one spacing scale.
 - Copy is plain, specific, and verb first. Abbreviations are explained on first use.
@@ -88,10 +88,11 @@ Craft detail that should be answered, but never blocks a ship on its own.
    - `references/patterns.md` for the screen type.
    - `references/laravel-vue.md` for Laravel, Vue, or Blade implementation.
    - `references/audit-checklist.md` before handover.
-5. **Build the hardest part first.** Prototype the record, form, decision, or print view before the homepage. Those screens expose real rules while change is still cheap.
-6. **States.** Include empty, loading, error, permission denied, duplicate, expired session, and completed states where the workflow can reach them.
-7. **Check.** Run govlint, test keyboard order, check 360px, 768px, 1024px, and 1280px, and read the printed page on its own.
-8. **Hand over honestly.** State the mode, whether official MYDS components or tokens were used, what was tested, what remains unverified, and the weakest point first when a rating is given.
+5. **Start from the assets.** Load `assets/myds-tokens.css` and `assets/gov-components.css` in a prototype, or the official package in a React project. Match the look described under "What MYDS looks like" in `references/myds-foundation.md` before adding anything of your own. An invented visual theme makes a familiar service harder to recognise.
+6. **Build the hardest part first.** Prototype the record, form, decision, or print view before the homepage. Those screens expose real rules while change is still cheap.
+7. **States.** Include empty, loading, error, permission denied, duplicate, expired session, and completed states where the workflow can reach them.
+8. **Check.** Run govlint, test keyboard order, check 360px, 768px, 1024px, and 1280px, and read the printed page on its own.
+9. **Hand over honestly.** State the mode, whether official MYDS components or tokens were used, what was tested, what remains unverified, and the weakest point first when a rating is given.
 
 ## Implementation routes
 

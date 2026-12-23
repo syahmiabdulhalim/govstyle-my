@@ -1,0 +1,60 @@
+/*
+  MYDS light-mode semantic tokens, a subset.
+  Values read from the published package @govtechmy/myds-style 1.0.0 on 23 December 2026.
+  In a real project prefer the package itself, so updates and dark mode come with it.
+  Using these values does not make a product official or MYDS compliant.
+*/
+:root {
+  --bg-white: 255 255 255;
+  --bg-white-hover: 250 250 250;
+  --bg-washed: 244 244 245;
+  --bg-gray-50: 250 250 250;
+  --bg-primary-50: 239 246 255;
+  --bg-primary-100: 219 234 254;
+  --bg-primary-200: 194 213 255;
+  --bg-primary-600: 37 99 235;
+  --bg-primary-700: 29 78 216;
+  --bg-danger-50: 254 242 242;
+  --bg-danger-100: 254 226 226;
+  --bg-danger-200: 254 202 202;
+  --bg-danger-600: 220 38 38;
+  --bg-danger-700: 185 28 28;
+  --bg-success-50: 240 253 244;
+  --bg-success-100: 220 252 231;
+  --bg-success-200: 187 247 208;
+  --bg-success-600: 22 163 74;
+  --bg-success-700: 21 128 61;
+  --bg-warning-50: 254 252 232;
+  --bg-warning-100: 254 249 195;
+  --bg-warning-200: 254 240 138;
+  --bg-warning-600: 202 138 4;
+  --bg-warning-700: 161 98 7;
+  --txt-white: 255 255 255;
+  --txt-black-900: 24 24 27;
+  --txt-black-700: 63 63 70;
+  --txt-black-500: 107 107 116;
+  --txt-primary: 37 99 235;
+  --txt-danger: 185 28 28;
+  --txt-success: 21 128 61;
+  --txt-warning: 161 98 7;
+  --otl-divider: 244 244 245;
+  --otl-gray-200: 228 228 231;
+  --otl-gray-300: 212 212 216;
+  --otl-primary-200: 194 213 255;
+  --otl-primary-300: 150 183 255;
+  --otl-danger-200: 254 202 202;
+  --otl-danger-300: 252 165 165;
+  --otl-success-200: 187 247 208;
+  --otl-success-300: 131 218 163;
+  --otl-warning-200: 254 240 138;
+  --otl-warning-300: 252 165 165;
+
+  /* Radius and shadow from the same package's Tailwind preset. */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --shadow-button: 0 1px 3px rgba(0, 0, 0, 0.07);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.05), 0 6px 24px rgba(0, 0, 0, 0.05);
+}

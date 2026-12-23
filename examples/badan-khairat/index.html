@@ -3,95 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contoh sistem dalaman AJK — DEMO</title>
+<title>Contoh Sistem AJK Badan Khairat</title>
+<link rel="stylesheet" href="../../examples/fonts/fonts.css">
+<link rel="stylesheet" href="../../skills/govstyle-my/assets/myds-tokens.css">
+<link rel="stylesheet" href="../../skills/govstyle-my/assets/gov-components.css">
 <style>
-  @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
-  @font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(../fonts/inter-latin-500-normal.woff2) format("woff2")}
-  @font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}
-  @font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(../fonts/poppins-latin-500-normal.woff2) format("woff2")}
-  /* Demo fallback tokens only, approximate and coloured for the example body.
-     In a real project, import @govtechmy/myds-style or copy values from a pinned official MYDS release. */
-  :root{
-    --bg-white:255 255 255; --bg-washed:246 247 245; --bg-primary-600:27 84 60; --bg-primary-700:19 65 46;
-    --txt-white:255 255 255; --txt-black-900:26 31 28; --txt-black-700:70 78 73; --txt-black-500:96 104 99;
-    --txt-primary:27 84 60; --txt-success:27 96 58; --txt-warning:138 75 8; --txt-danger:168 38 32;
-    --otl-divider:222 226 223; --otl-gray-300:184 191 187; --fr-primary:27 84 60;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:rgb(var(--bg-washed));color:rgb(var(--txt-black-900));font:400 16px/24px Inter,system-ui,sans-serif}
-  .demo{background:rgb(var(--txt-black-900));color:rgb(var(--txt-white));padding:8px 20px;font-size:14px;line-height:20px;text-align:center}
-  .bar,main{width:min(1200px,100% - 40px);margin-inline:auto}
-  header{background:rgb(var(--bg-white));border-bottom:1px solid rgb(var(--otl-divider))}
-  .bar{display:flex;justify-content:space-between;align-items:center;gap:8px 32px;flex-wrap:wrap;padding-top:12px}
-  .brand{font:500 18px/24px Poppins,Inter,sans-serif;padding-bottom:12px}
-  .brand small{display:block;font:400 14px/20px Inter,sans-serif;color:rgb(var(--txt-black-500))}
-  nav{display:flex;flex-wrap:wrap;gap:0 24px;align-self:flex-end}
-  nav a{display:flex;align-items:center;min-height:44px;color:rgb(var(--txt-black-700));text-decoration:none;border-bottom:3px solid transparent}
-  nav a:hover{color:rgb(var(--txt-black-900))}
-  nav a[aria-current]{color:rgb(var(--txt-black-900));font-weight:500;border-color:rgb(var(--bg-primary-600))}
-  main{padding:40px 0 64px}
-  h1,h2{font-family:Poppins,Inter,sans-serif;font-weight:500;margin:0}
-  h1{font-size:32px;line-height:40px}
-  h2{font-size:22px;line-height:32px}
-  p{margin:0}
-  a{color:rgb(var(--txt-primary));text-underline-offset:4px}
-  .today{margin:8px 0 32px;font-size:18px;line-height:28px;color:rgb(var(--txt-black-700));max-width:720px}
-  .today a{white-space:nowrap}
-  .muted{color:rgb(var(--txt-black-500));font-size:14px;line-height:20px}
-
-  /* A receipt-book page: numbered stub, perforation, slip. */
-  .claim{display:grid;grid-template-columns:240px 1fr;background:rgb(var(--bg-white));border-radius:6px;box-shadow:0 1px 2px rgb(var(--txt-black-900)/.12),0 8px 24px rgb(var(--txt-black-900)/.06)}
-  .stub{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:24px;background:rgb(var(--bg-primary-600));color:rgb(var(--txt-white));border-radius:6px 0 0 6px;border-right:2px dashed rgb(var(--bg-washed))}
-  .stub::before,.stub::after{content:"";position:absolute;right:-9px;width:16px;height:16px;border-radius:50%;background:rgb(var(--bg-washed))}
-  .stub::before{top:-8px}.stub::after{bottom:-8px}
-  .stub span{display:block;font-size:14px;line-height:20px}
-  .stub .no{font:500 32px/40px Poppins,Inter,sans-serif;font-variant-numeric:tabular-nums}
-  .stub b{font-weight:500}
-  .slip{display:grid;grid-template-columns:1fr 280px;gap:24px 48px;padding:24px 32px}
-  .docs{margin:16px 0 0;padding:0;list-style:none}
-  .docs li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid rgb(var(--otl-divider))}
-  .docs li:last-child{border-bottom:1px solid rgb(var(--otl-divider))}
-  .next{display:flex;flex-direction:column;gap:12px;align-items:stretch;justify-content:flex-end}
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 20px;border:1px solid transparent;border-radius:6px;background:rgb(var(--bg-primary-600));color:rgb(var(--txt-white));font:500 16px/24px Inter,sans-serif;cursor:pointer;transition:background-color .15s}
-  .btn:hover{background:rgb(var(--bg-primary-700))}
-  .btn-secondary{background:rgb(var(--bg-white));color:rgb(var(--txt-black-900));border-color:rgb(var(--otl-gray-300))}
-  .btn-secondary:hover{background:rgb(var(--bg-washed))}
-  a:focus-visible,.btn:focus-visible{outline:3px solid rgb(var(--fr-primary));outline-offset:2px}
-
-  .ledger-head{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin:48px 0 16px}
-  .ledger{overflow-x:auto}
-  table{width:100%;border-collapse:collapse;background:rgb(var(--bg-white));border-bottom:3px double rgb(var(--txt-black-900))}
-  th,td{padding:12px 20px;text-align:left;vertical-align:top;border-bottom:1px solid rgb(var(--otl-divider))}
-  thead th{font-size:14px;line-height:20px;font-weight:500;color:rgb(var(--txt-black-700));border-top:1px solid rgb(var(--txt-black-900));border-bottom:1px solid rgb(var(--txt-black-900))}
-  th:first-child,td:first-child{width:128px;border-right:2px dashed rgb(var(--otl-gray-300));white-space:nowrap}
-  td:first-child{font-weight:500;font-variant-numeric:tabular-nums}
+  .demo{padding:8px 18px;background:rgb(var(--bg-washed));color:rgb(var(--txt-black-700));font-size:14px;line-height:20px;text-align:center}
+  .ic{width:20px;height:20px;flex:none;fill:none;stroke:rgb(var(--txt-black-500));stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.ic.ok{stroke:rgb(var(--txt-success))}.ic.wait{stroke:rgb(var(--txt-warning))}
+  main{padding:48px 0 80px}
+  .lead{max-width:640px;margin:8px 0 32px;color:rgb(var(--txt-black-700))}
+  .top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:48px;align-items:start}
+  .claim-head{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-bottom:12px}
+  .claim p{margin:4px 0 0}
+  .docs{margin:20px 0 0;padding:0;list-style:none}
+  .docs li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgb(var(--otl-gray-200))}
+  .docs li:last-child{padding-bottom:0}
+  .docs li span:last-child{margin-left:auto;font-size:14px;color:rgb(var(--txt-black-700))}
+  .gov-card-footer p{margin:0;flex:1 1 240px}
+  .due h2{margin-bottom:8px}
+  .due ul{margin:0;padding:0;list-style:none}
+  .due li{border-bottom:1px solid rgb(var(--otl-gray-200))}
+  .due a{display:grid;grid-template-columns:1fr auto 20px;align-items:center;gap:2px 12px;padding:16px 0;color:inherit;text-decoration:none}
+  .due b{font-weight:500}.due a:hover b{color:rgb(var(--txt-primary))}
+  .due .n{font:600 20px/28px Poppins,Inter,sans-serif}
+  .due .gov-small{grid-column:1}
+  .due .n,.due .ic{grid-row:1/span 2}.due .n{grid-column:2}.due .ic{grid-column:3}
+  .list-head{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin:64px 0 16px}
+  .list-head p{margin:4px 0 0}
   td strong{font-weight:500}
-  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;border-left:1px solid rgb(var(--otl-divider))}
-  .st{font-weight:500}
-  .ok{color:rgb(var(--txt-success))}.wait{color:rgb(var(--txt-warning))}.stop{color:rgb(var(--txt-danger))}
-  @media(max-width:1023px){.slip{grid-template-columns:1fr}.next{align-items:flex-start}}
-  @media(max-width:767px){
-    main{padding-top:24px}h1{font-size:28px;line-height:36px}nav{gap:0 20px}
-    .claim{grid-template-columns:1fr}
-    .stub{flex-direction:row;align-items:end;padding:16px 20px;border-radius:6px 6px 0 0;border-right:0;border-bottom:2px dashed rgb(var(--bg-washed))}
-    .stub::before{top:auto;bottom:-9px;left:-8px}.stub::after{bottom:-9px;right:-8px}
-    .stub .no{font-size:24px;line-height:32px}
-    .slip{padding:20px}.next{align-items:stretch}
-    thead{display:none}table,tbody,tr,td{display:block}
-    tr{padding:12px 20px;border-bottom:1px solid rgb(var(--otl-gray-300))}
-    td,td.num{display:grid;grid-template-columns:112px 1fr;gap:12px;padding:4px 0;border:0;text-align:left;white-space:normal}
-    td::before{content:attr(data-label);color:rgb(var(--txt-black-500));font-size:14px;font-weight:400}
-    td:first-child{width:auto;border:0;border-bottom:2px dashed rgb(var(--otl-gray-300));padding-bottom:8px;margin-bottom:8px}
-  }
-  @media(prefers-reduced-motion:reduce){.btn{transition:none}}
+  @media(max-width:1023px){.top{grid-template-columns:1fr}}
+  @media(max-width:767px){main{padding-top:32px}.list-head{margin-top:48px}.gov-card-footer .gov-btn{width:100%}}
 </style>
 </head>
-<body>
+<body class="gov-page">
 <div class="demo">DEMO: data contoh. Bukan laman rasmi kerajaan</div>
-<header>
-  <div class="bar">
-    <div class="brand">Sistem AJK Badan Khairat<small>Badan Khairat Kematian &amp; Kebajikan Islam (contoh)</small></div>
-    <nav aria-label="Utama">
+<header class="gov-header">
+  <div class="gov-container gov-header-bar">
+    <span class="gov-brand">Badan Khairat Contoh</span>
+    <nav class="gov-nav" aria-label="Utama">
       <a href="#" aria-current="page">Tindakan</a>
       <a href="#">Ahli</a>
       <a href="#">Bayaran yuran</a>
@@ -100,73 +49,78 @@
     </nav>
   </div>
 </header>
-<main>
-  <h1>Tindakan AJK</h1>
-  <p class="today"><a href="#tuntutan">3 tuntutan</a> menunggu dokumen, <a href="#senarai">27 ahli</a> dalam tempoh ihsan dan <a href="#senarai">8 bayaran</a> belum disahkan. Semua nama dan jumlah ialah data contoh.</p>
+<main class="gov-container">
+  <h1 class="gov-heading gov-heading-md">Tindakan AJK</h1>
+  <p class="lead">Semak tuntutan, ahli dalam tempoh ihsan dan bayaran yuran yang belum disahkan. Semua nama dan jumlah ialah data contoh.</p>
 
-  <section class="claim" id="tuntutan" aria-labelledby="claimTitle">
-    <div class="stub">
-      <div><span>Rujukan tuntutan</span><div class="no">BK-0104</div></div>
-      <div><span>Status</span><b>Menunggu dokumen</b></div>
-    </div>
-    <div class="slip">
-      <div>
-        <h2 id="claimTitle">Tuntutan kematian ibu ahli</h2>
-        <p>Ahmad bin Contoh, waris</p>
+  <div class="top">
+    <section class="gov-card claim" id="tuntutan" aria-labelledby="claimTitle">
+      <div class="gov-card-body">
+        <div class="claim-head"><span class="gov-muted gov-small">BK-0104</span><span class="gov-tag gov-tag-warning">Menunggu dokumen</span></div>
+        <h2 class="gov-heading gov-heading-xs" id="claimTitle">Tuntutan kematian ibu ahli</h2>
+        <p class="gov-muted">Ahmad bin Contoh, waris</p>
         <ul class="docs" aria-label="Dokumen tuntutan">
-          <li><span>Sijil kematian</span><span class="st ok">Diterima</span></li>
-          <li><span>Bukti hubungan</span><span class="st wait">Belum diterima</span></li>
+          <li><svg class="ic ok" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m6.8 10.2 2.2 2.2 4.2-4.6"/></svg><span>Sijil kematian</span><span>Diterima</span></li>
+          <li><svg class="ic wait" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.8V10l2.8 1.8"/></svg><span>Bukti hubungan</span><span>Belum diterima</span></li>
         </ul>
       </div>
-      <div class="next">
-        <p>Tuntutan belum boleh diputuskan. AJK perlu semak bukti hubungan dahulu.</p>
-        <button class="btn demo-action" type="button">Minta bukti hubungan</button>
-        <p class="muted" id="demoNote" aria-live="polite">Butang contoh ini tidak menghantar atau menyimpan apa-apa.</p>
+      <div class="gov-card-footer">
+        <p class="gov-small gov-muted" id="demoNote" aria-live="polite">Tuntutan belum boleh diputuskan. Butang contoh ini tidak menghantar atau menyimpan apa-apa.</p>
+        <button class="gov-btn gov-btn-primary demo-action" type="button">Minta bukti hubungan</button>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="senarai" aria-labelledby="ledgerTitle">
-    <div class="ledger-head">
+    <section class="due" aria-labelledby="dueTitle">
+      <h2 class="gov-heading gov-heading-2xs" id="dueTitle">Menunggu tindakan</h2>
+      <ul>
+        <li><a href="#tuntutan"><b>Tuntutan menunggu dokumen</b><span class="n">3</span><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span class="gov-small gov-muted">Waris perlu lengkapkan bukti hubungan atau sijil kematian</span></a></li>
+        <li><a href="#senarai"><b>Ahli dalam tempoh ihsan</b><span class="n">27</span><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span class="gov-small gov-muted">Status aktif akan berubah jika tiada bayaran</span></a></li>
+        <li><a href="#senarai"><b>Bayaran belum disahkan</b><span class="n">8</span><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span class="gov-small gov-muted">Bendahari perlu semak resit</span></a></li>
+      </ul>
+    </section>
+  </div>
+
+  <section id="senarai" aria-labelledby="listTitle">
+    <div class="list-head">
       <div>
-        <h2 id="ledgerTitle">Rekod yang memerlukan tindakan</h2>
-        <p class="muted">Disusun mengikut tarikh akhir paling awal. Jumlah rekod contoh: 4</p>
+        <h2 class="gov-heading gov-heading-xs" id="listTitle">Rekod yang memerlukan tindakan</h2>
+        <p class="gov-small gov-muted">Disusun mengikut tarikh akhir paling awal. Jumlah rekod contoh: 4</p>
       </div>
-      <button class="btn btn-secondary demo-action" type="button">Rekod bayaran yuran</button>
+      <button class="gov-btn gov-btn-secondary demo-action" type="button">Rekod bayaran yuran</button>
     </div>
-    <div class="ledger">
-    <table aria-labelledby="ledgerTitle">
+    <div class="gov-table-wrap">
+    <table class="gov-table gov-table-records" aria-labelledby="listTitle">
       <thead>
-        <tr><th scope="col">Rujukan</th><th scope="col">Perkara</th><th scope="col">Status</th><th scope="col">Tindakan seterusnya</th><th scope="col" class="num">Baki contoh (RM)</th></tr>
+        <tr><th scope="col">Rujukan</th><th scope="col">Perkara</th><th scope="col">Status</th><th scope="col">Tindakan seterusnya</th><th scope="col" class="gov-num">Baki contoh (RM)</th></tr>
       </thead>
       <tbody>
         <tr>
           <td data-label="Rujukan">BK-0104</td>
-          <td data-label="Perkara"><span><strong>Tuntutan kematian ibu ahli</strong><br><span class="muted">Ahmad bin Contoh</span></span></td>
-          <td data-label="Status"><span class="st wait">Menunggu dokumen</span></td>
+          <td data-label="Perkara"><span><strong>Tuntutan kematian ibu ahli</strong><br><span class="gov-muted">Ahmad bin Contoh</span></span></td>
+          <td data-label="Status"><span class="gov-tag gov-tag-warning">Menunggu dokumen</span></td>
           <td data-label="Seterusnya">AJK semak bukti hubungan</td>
-          <td data-label="Baki (RM)" class="num">Tiada</td>
+          <td data-label="Baki (RM)" class="gov-num">Tiada</td>
         </tr>
         <tr>
           <td data-label="Rujukan">BK-0188</td>
-          <td data-label="Perkara"><span><strong>Yuran tahunan</strong><br><span class="muted">Siti binti Contoh</span></span></td>
-          <td data-label="Status"><span class="st stop">Tidak aktif</span></td>
+          <td data-label="Perkara"><span><strong>Yuran tahunan</strong><br><span class="gov-muted">Siti binti Contoh</span></span></td>
+          <td data-label="Status"><span class="gov-tag gov-tag-danger">Tidak aktif</span></td>
           <td data-label="Seterusnya">Hubungi ahli tentang tunggakan</td>
-          <td data-label="Baki (RM)" class="num">120.00</td>
+          <td data-label="Baki (RM)" class="gov-num">120.00</td>
         </tr>
         <tr>
           <td data-label="Rujukan">BK-0231</td>
-          <td data-label="Perkara"><span><strong>Bayaran yuran</strong><br><span class="muted">Mohd Ali Contoh</span></span></td>
-          <td data-label="Status"><span class="st wait">Belum disahkan</span></td>
+          <td data-label="Perkara"><span><strong>Bayaran yuran</strong><br><span class="gov-muted">Mohd Ali Contoh</span></span></td>
+          <td data-label="Status"><span class="gov-tag gov-tag-warning">Belum disahkan</span></td>
           <td data-label="Seterusnya">Bendahari sahkan resit</td>
-          <td data-label="Baki (RM)" class="num">0.00</td>
+          <td data-label="Baki (RM)" class="gov-num">0.00</td>
         </tr>
         <tr>
           <td data-label="Rujukan">BK-0312</td>
-          <td data-label="Perkara"><span><strong>Keahlian baharu</strong><br><span class="muted">Nur Aina Contoh</span></span></td>
-          <td data-label="Status"><span class="st ok">Aktif</span></td>
+          <td data-label="Perkara"><span><strong>Keahlian baharu</strong><br><span class="gov-muted">Nur Aina Contoh</span></span></td>
+          <td data-label="Status"><span class="gov-tag gov-tag-success">Aktif</span></td>
           <td data-label="Seterusnya">Tiada tindakan</td>
-          <td data-label="Baki (RM)" class="num">0.00</td>
+          <td data-label="Baki (RM)" class="gov-num">0.00</td>
         </tr>
       </tbody>
     </table>

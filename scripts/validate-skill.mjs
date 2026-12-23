@@ -29,6 +29,7 @@ const requiredFiles = [
   'skills/govstyle-my/references/laravel-vue.md',
   'skills/govstyle-my/references/audit-checklist.md',
   'skills/govstyle-my/assets/gov-components.css',
+  'skills/govstyle-my/assets/myds-tokens.css',
   'skills/govstyle-my/scripts/govlint.mjs',
   'examples/badan-khairat/index.html',
   'examples/sistem-laporan/index.html',

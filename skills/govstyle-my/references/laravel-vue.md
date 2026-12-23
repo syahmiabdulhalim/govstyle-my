@@ -22,14 +22,15 @@ Use this route when the project uses Vue or Blade. Do not add React for design c
 - Give each component the same states every time: default, hover, focus visible, active, disabled, loading where relevant and error where relevant.
 - Keep component props in domain words. A status tag should accept the full status text and a tone, not a colour name chosen by each page.
 
-The starter stylesheet in `../assets/gov-components.css` shows the expected class anatomy. It expects MYDS semantic variables to exist. Import the official style package first, or define the variables from a pinned official release in the project token file.
+The starter stylesheet in `../assets/gov-components.css` shows the expected class anatomy. It expects MYDS semantic variables to exist. Import the official style package first, or load `../assets/myds-tokens.css`, a light-mode subset read from `@govtechmy/myds-style` 1.0.0.
 
 ## Route C: Standalone prototype
 
 Use for a demo page, design comparison or pitch.
 
 - One self-contained HTML file is acceptable for a prototype. Keep the CSS variables named after MYDS semantic tokens so the design can move into Laravel without renaming.
-- If exact official token values were not imported, say the colours are an approximation for the demo. Do not present the prototype as MYDS compliant.
+- Load `../assets/myds-tokens.css` for the official light values.
+- If exact official token values were not used, say the colours are an approximation for the demo. Do not present the prototype as MYDS compliant.
 - Put a visible demo banner on the first mobile screen and use example people, example amounts and example reference numbers.
 - Make the main interaction work in the prototype where it proves the workflow, such as filtering a queue, validating a form or previewing a print report. Label anything that does not send or save.
 

@@ -18,6 +18,23 @@ Official sources:
 - Laravel setup: https://design.digital.gov.my/en/docs/develop/laravel
 - Accessibility: https://design.digital.gov.my/en/docs/develop/accessibility
 
+## What MYDS looks like
+
+Observed on design.digital.gov.my and in `@govtechmy/myds-style` 1.0.0 and `@govtechmy/myds-react` 1.0.2 on 23 December 2026.
+
+- The canvas is pure white. Grey (`--bg-washed`, `--bg-gray-50`) is only for a footer, a card footer or the panel behind a preview, never the whole page.
+- Structure comes from single hairlines in `--otl-gray-200` and generous white space, often 64px to 80px between sections.
+- Headings are Poppins 600 in near black. A page heading is 36px on a 44px line, a section heading 30px on 38px or 24px on 32px. Supporting text is Inter in `--txt-black-700` or `--txt-black-500`.
+- One blue, `--bg-primary-600`, marks the primary button, the current step and links. Most of a screen has no colour.
+- Buttons are 8px radius, weight 500, with a barely visible shadow. Secondary is white with a grey hairline. Outside large hero actions they are compact.
+- Status tags are pills: a 50 tint, text in the matching text token, and a border of the same hue at 20 percent.
+- Tables have no outer box or zebra rows. Headers are 12px medium grey over a 2px line, rows are 14px over a 1px line.
+- Callouts are a flat 50 tint with a coloured title and no accent stripe.
+- Cards are white, 12px radius, one hairline and a very light shadow.
+- Icons are thin line icons at 20px.
+
+The MYDS site itself uses tracked capital labels and one gradient button. This skill still leaves both out, because staff and citizens do not need them to finish a task. The pale MYDS focus ring is replaced with solid primary so focus keeps 3 to 1 contrast.
+
 ## Typography
 
 - Poppins is for homepage section titles, page headers and important headings. It is not for rich text.

@@ -4,174 +4,123 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sistem Laporan Klien Kerajaan — DEMO GovTech MYDS</title>
+<link rel="stylesheet" href="../../examples/fonts/fonts.css">
+<link rel="stylesheet" href="../../skills/govstyle-my/assets/myds-tokens.css">
+<link rel="stylesheet" href="../../skills/govstyle-my/assets/gov-components.css">
 <style>
-  @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
-  @font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(../fonts/inter-latin-500-normal.woff2) format("woff2")}
-  @font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}
-  @font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(../fonts/poppins-latin-500-normal.woff2) format("woff2")}
-  /* Prototype fallback tokens, approximate, named after MYDS semantic tokens.
-     Real project: import @govtechmy/myds-style or copy values from a pinned official release. */
-  :root{
-    --bg-white:255 255 255; --bg-washed:244 245 247; --bg-primary-600:35 62 120; --bg-primary-700:25 46 92;
-    --bg-primary-50:233 237 246; --bg-warning-50:252 243 224; --bg-success-50:229 242 234;
-    --txt-white:255 255 255; --txt-black-900:24 28 36; --txt-black-700:68 74 86; --txt-black-500:94 100 113;
-    --txt-primary:35 62 120; --txt-success:27 96 58; --txt-warning:138 75 8; --txt-danger:168 38 32;
-    --otl-divider:220 223 229; --otl-gray-300:182 187 197; --fr-primary:35 62 120;
-  }
-  *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:rgb(var(--bg-washed));color:rgb(var(--txt-black-900));font:400 15px/24px Inter,system-ui,sans-serif}
   .skip{position:absolute;left:-9999px;top:0;background:rgb(var(--bg-white));padding:12px 16px;z-index:20}
   .skip:focus{left:12px;top:12px}
-  .demo{background:rgb(var(--txt-black-900));color:rgb(var(--txt-white));text-align:center;padding:8px 20px;font-size:14px;line-height:20px}
-  header{background:rgb(var(--bg-white));border-bottom:1px solid rgb(var(--otl-divider))}
-  .bar,.wrap{width:min(1280px,100% - 40px);margin-inline:auto}
-  .bar{padding:12px 0;display:flex;justify-content:space-between;gap:12px 32px;align-items:center;flex-wrap:wrap}
-  .brand{font:500 18px/24px Poppins,Inter,sans-serif}
-  .brand small{display:block;font:400 14px/20px Inter,sans-serif;color:rgb(var(--txt-black-500))}
-  .role{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  .role select{min-width:0;max-width:100%}
-  label{font-weight:500}
-  select,input[type="text"],input[type="search"]{font:inherit;color:inherit;background:rgb(var(--bg-white));border:1px solid rgb(var(--otl-gray-300));border-radius:6px;padding:8px 12px;min-height:44px;max-width:100%}
-  .wrap{padding:32px 0 64px}
-  h1,h2,h3{font-family:Poppins,Inter,sans-serif;font-weight:500;margin:0}
-  h1{font-size:30px;line-height:40px}
-  h2{font-size:20px;line-height:28px}
-  h3{font-size:16px;line-height:24px}
-  h4{margin:0;font-size:14px;line-height:20px;font-weight:400;color:rgb(var(--txt-black-500))}
-  p{margin:0}strong{font-weight:600}
-  a{color:rgb(var(--txt-primary));text-underline-offset:4px}
-  .lead{color:rgb(var(--txt-black-700));max-width:760px;margin:4px 0 24px}
-  .muted{color:rgb(var(--txt-black-500))}.small{font-size:14px;line-height:20px}
+  .demo{padding:8px 18px;background:rgb(var(--bg-washed));color:rgb(var(--txt-black-700));font-size:14px;line-height:20px;text-align:center}
+  .role{display:flex;align-items:center;gap:12px;margin-left:auto}
+  .role .gov-label{margin:0;white-space:nowrap}.role .gov-select{width:auto;min-width:0;max-width:100%}
+  main{padding:48px 0 80px}
+  p{margin:0}h4{margin:0 0 2px;font-size:14px;line-height:20px;font-weight:400;color:rgb(var(--txt-black-500))}
+  strong{font-weight:600}
+  .lead{max-width:760px;margin:8px 0 32px;color:rgb(var(--txt-black-700))}
   code,.shot-body{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
 
-  .steps{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin:0;padding:0;list-style:none;font-size:14px;line-height:20px;color:rgb(var(--txt-black-500))}
-  .steps li{border-top:3px solid rgb(var(--otl-gray-300));padding-top:8px}
+  .steps{display:grid;grid-template-columns:repeat(6,1fr);margin:0;padding:0;list-style:none;counter-reset:step;font-size:14px;line-height:20px;color:rgb(var(--txt-black-500))}
+  .steps li{position:relative;padding-right:16px;counter-increment:step}
+  .steps li::before{content:counter(step);display:grid;place-items:center;position:relative;z-index:1;width:28px;height:28px;margin-bottom:8px;border:1px solid rgb(var(--otl-gray-300));border-radius:50%;background:rgb(var(--bg-white));font-weight:500}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:28px;right:0;top:14px;height:1px;background:rgb(var(--otl-gray-300))}
+  .steps li.done::before{background:rgb(var(--bg-primary-600));border-color:rgb(var(--bg-primary-600));color:rgb(var(--txt-white))}
+  .steps li.done::after{background:rgb(var(--bg-primary-600))}
+  .steps li.now::before{border:2px solid rgb(var(--bg-primary-600));color:rgb(var(--txt-primary))}
   .steps strong{display:block;font-weight:500;color:rgb(var(--txt-black-700))}
-  .steps li.done{border-color:rgb(var(--txt-success))}
-  .steps li.now{border-color:rgb(var(--bg-primary-600))}
-  .steps li.now strong{color:rgb(var(--txt-black-900));font-weight:600}
-  .status-line{margin:16px 0 40px;min-height:24px;color:rgb(var(--txt-black-700))}
+  .steps li.now strong{color:rgb(var(--txt-primary))}
+  .status-line{margin:24px 0 64px;min-height:24px;color:rgb(var(--txt-black-700))}
 
-  .toolbar{display:flex;gap:16px;align-items:end;flex-wrap:wrap}
-  .field{display:grid;gap:4px;min-width:0}
   .queue-head{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:16px}
-  .table-wrap{overflow-x:auto}
-  table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
-  caption{text-align:left;font-weight:500;padding-bottom:8px}
-  th,td{padding:12px 16px;border-bottom:1px solid rgb(var(--otl-divider));text-align:left;vertical-align:top}
-  thead th{font-weight:500;color:rgb(var(--txt-black-700));border-top:1px solid rgb(var(--txt-black-900));border-bottom-color:rgb(var(--txt-black-900))}
-  .num{text-align:right;font-variant-numeric:tabular-nums}
-  .ledger table{background:rgb(var(--bg-white));border-bottom:3px double rgb(var(--txt-black-900))}
-  /* The reference column is a receipt stub: numbered, then perforated. */
-  .ledger th:first-child,.ledger td:first-child{border-right:2px dashed rgb(var(--otl-gray-300));white-space:nowrap}
-  .ledger td:first-child{font-weight:500;font-variant-numeric:tabular-nums}
-  .ledger td strong{font-weight:500}
-  .tag{font-weight:500}
-  .tag-blue{color:rgb(var(--txt-primary))}.tag-success{color:rgb(var(--txt-success))}.tag-warning{color:rgb(var(--txt-warning))}
-
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid transparent;border-radius:6px;background:rgb(var(--bg-primary-600));color:rgb(var(--txt-white));font:500 15px/24px Inter,sans-serif;cursor:pointer;transition:background-color .15s}
-  .btn:hover{background:rgb(var(--bg-primary-700))}
-  .btn-secondary{background:rgb(var(--bg-white));color:rgb(var(--txt-black-900));border-color:rgb(var(--otl-gray-300))}
-  .btn-secondary:hover{background:rgb(var(--bg-washed))}
-  .btn:disabled{background:rgb(var(--otl-divider));color:rgb(var(--txt-black-500));border-color:transparent;cursor:not-allowed}
-  .btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid rgb(var(--fr-primary));outline-offset:2px}
+  .toolbar{display:flex;gap:16px;align-items:end;flex-wrap:wrap}
+  .field{min-width:0}
+  .gov-table td strong{font-weight:500}
   .actions{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;margin-top:16px}
-  .alert{background:rgb(var(--bg-warning-50));border-radius:6px;padding:12px 16px;margin-top:16px}
-  .alert-info{background:rgb(var(--bg-primary-50))}.alert-success{background:rgb(var(--bg-success-50))}
+  .gov-alert{margin-top:16px}
 
-  /* The document is the centre of the screen. Review sits beside it like margin notes. */
-  .work{display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 56px;margin-top:56px;align-items:start}
+  /* The document is the centre of the screen, with its review beside it. */
+  .work{display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 48px;margin-top:80px;align-items:start}
   .review{grid-column:2;grid-row:1}
-  .sheet{grid-column:1;grid-row:1/span 2;position:sticky;top:min(24px,100vh - 928px)}
+  .sheet{grid-column:1;grid-row:1/span 2;position:sticky;top:min(24px,100vh - 936px);padding:32px;border-radius:var(--radius-xl);background:rgb(var(--bg-washed))}
   .approve{grid-column:2;grid-row:2}
-  .block{padding-top:32px;margin-top:32px;border-top:1px solid rgb(var(--txt-black-900))}
-  .review>:first-child{margin-top:0;padding-top:0;border-top:0}
-  .detail-head{display:flex;justify-content:space-between;gap:4px 24px;flex-wrap:wrap}
-  .summary{display:grid;grid-template-columns:152px 1fr;margin:16px 0 0;border-top:1px solid rgb(var(--otl-divider));font-size:14px;line-height:20px}
-  .summary dt,.summary dd{margin:0;padding:8px 0;border-bottom:1px solid rgb(var(--otl-divider))}
-  .summary dt{color:rgb(var(--txt-black-500))}
-  .diff{padding:24px 0;border-bottom:1px solid rgb(var(--otl-divider));scroll-margin-top:16px}
-  .diff:last-child{border-bottom:0;padding-bottom:0}
-  .before-after{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
-  .after{border-left:1px solid rgb(var(--otl-divider));padding-left:24px}
+  .block{margin-top:64px;scroll-margin-top:24px}
+  .review>:first-child{margin-top:0}
+  .detail-head{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:20px}
+  .diff{margin-top:16px;padding:20px;border:1px solid rgb(var(--otl-gray-200));border-radius:var(--radius-lg);box-shadow:var(--shadow-button);scroll-margin-top:24px}
+  h3{margin:0;font-size:16px;line-height:24px;font-weight:600}
+  .before-after{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:12px;font-size:14px;line-height:20px}
+  .after{border-left:1px solid rgb(var(--otl-gray-200));padding-left:20px}
   .diff>.small{margin-top:12px}
-  .shot{display:grid;grid-template-columns:136px 1fr;padding:16px 0;border-bottom:1px solid rgb(var(--otl-divider))}
-  .evidence{margin-top:16px;border-top:1px solid rgb(var(--otl-divider))}
-  .shot-head{border-right:2px dashed rgb(var(--otl-gray-300));font-size:14px;line-height:20px;font-weight:500}
+  .evidence{margin-top:16px;border-top:2px solid rgb(var(--otl-gray-200))}
+  .shot{display:grid;grid-template-columns:120px 1fr;gap:0 20px;padding:16px 0;border-bottom:1px solid rgb(var(--otl-gray-200))}
+  .shot-head{grid-row:1/span 2;font-size:14px;line-height:20px;font-weight:500}
   .shot-head span{display:block;font-weight:400;color:rgb(var(--txt-black-500))}
-  .shot-body,.shot-foot{grid-column:2;padding-left:20px}
-  .shot-head{grid-row:1/span 2}
-  .shot-foot{padding-top:8px;font-size:14px;line-height:20px}
-  .redact{display:inline-block;background:rgb(var(--txt-black-900));color:rgb(var(--txt-black-900));padding:0 8px;line-height:18px;user-select:none}
-  fieldset{border:0;padding:0;margin:20px 0 0;min-width:0}legend{padding:0;font-weight:500}
+  .shot-body,.shot-foot{grid-column:2}
+  .shot-body{padding:12px 16px;border-radius:var(--radius-md);background:rgb(var(--bg-gray-50));line-height:22px}
+  .shot-foot{padding-top:12px;font-size:14px;line-height:20px}.shot-foot .gov-tag{margin-top:8px}
+  .redact{display:inline-block;background:rgb(var(--txt-black-900));color:rgb(var(--txt-black-900));padding:0 8px;line-height:18px;border-radius:2px;user-select:none}
+  fieldset{border:0;padding:0;margin:20px 0 0;min-width:0}legend{padding:0;font-size:14px;line-height:20px;font-weight:500;color:rgb(var(--txt-black-700))}
   .checklist{display:grid;gap:8px;margin-top:8px}
-  .checklist label{font-weight:400;display:flex;gap:12px;align-items:flex-start}
+  .checklist label{display:flex;gap:12px;align-items:flex-start}
   .checklist input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:rgb(var(--bg-primary-600))}
 
-  .a4{position:relative;background:rgb(var(--bg-white));min-height:904px;padding:56px 56px 40px;box-shadow:0 1px 2px rgb(var(--txt-black-900)/.16),0 12px 32px rgb(var(--txt-black-900)/.08);font-size:14px;line-height:20px;display:flex;flex-direction:column}
-  .a4 .title{font-size:24px;line-height:32px}
-  .a4 .org{color:rgb(var(--txt-black-700));margin:4px 0 8px}
+  .a4{position:relative;display:flex;flex-direction:column;min-height:848px;padding:48px 48px 40px;background:rgb(var(--bg-white));box-shadow:var(--shadow-card);font-size:14px;line-height:20px}
+  .a4 .title{font:600 24px/32px Poppins,Inter,sans-serif}
+  .a4 .org{color:rgb(var(--txt-black-700));margin:4px 0 20px}
   .a4 .part{margin:32px 0 8px}
-  .a4 .table-wrap{margin-top:24px}
-  .a4 th,.a4 td{padding:8px 0}
-  .a4 .num{padding-right:32px}
+  .a4 .gov-table-wrap{margin-top:24px}
+  .a4 .gov-table .gov-num{padding-right:32px}
   .a4 th:first-child,.a4 td:first-child{width:45%}
-  .mark{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-left:8px;border-radius:50%;background:rgb(var(--txt-warning));color:rgb(var(--txt-white));font:500 13px/1 Inter,sans-serif;text-decoration:none;vertical-align:middle}
-  .mark.done{background:rgb(var(--txt-success))}
-  .watermark{position:absolute;inset:44% 0 auto;text-align:center;font:500 112px/1 Poppins,sans-serif;color:rgb(var(--txt-black-900)/.1);transform:rotate(-24deg);pointer-events:none}
-  .watermark.stamp{inset:auto 56px 216px auto;padding:8px 16px;border:3px double currentColor;border-radius:4px;font-size:20px;line-height:24px;color:rgb(var(--txt-primary));transform:rotate(-6deg)}
+  .mark{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-left:8px;border-radius:50%;background:rgb(var(--bg-primary-600));color:rgb(var(--txt-white));font:500 13px/1 Inter,sans-serif;text-decoration:none;vertical-align:middle}
+  .mark.done{background:rgb(var(--bg-success-700))}
+  .watermark{position:absolute;inset:44% 0 auto;text-align:center;font:600 112px/1 Poppins,sans-serif;color:rgb(var(--txt-black-900)/.07);transform:rotate(-24deg);pointer-events:none}
+  .watermark.stamp{inset:auto 48px 200px auto;padding:8px 16px;border:2px solid currentColor;border-radius:var(--radius-sm);font-size:18px;line-height:24px;color:rgb(var(--txt-primary));transform:rotate(-6deg)}
   .sign{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:auto;padding-top:96px}
   .sign div{border-top:1px solid rgb(var(--txt-black-900));padding-top:8px}
   .foot{margin-top:32px}
 
-  .timeline{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid rgb(var(--txt-black-900))}
-  .timeline li{padding:12px 0;border-bottom:1px solid rgb(var(--otl-divider))}
+  .timeline{list-style:none;margin:16px 0 0;padding:0}
+  .timeline li{position:relative;padding:0 0 24px 28px}
+  .timeline li::before{content:"";position:absolute;left:4px;top:8px;width:8px;height:8px;border-radius:50%;background:rgb(var(--bg-primary-600))}
+  .timeline li:not(:last-child)::after{content:"";position:absolute;left:7px;top:20px;bottom:-4px;width:2px;background:rgb(var(--bg-primary-100))}
   .timeline strong{font-weight:500}
-  footer{border-top:1px solid rgb(var(--otl-divider));color:rgb(var(--txt-black-500));font-size:14px;line-height:20px}
-  footer .bar{padding:24px 0}
+  footer{background:rgb(var(--bg-gray-50));border-top:1px solid rgb(var(--otl-gray-200));padding:32px 0;color:rgb(var(--txt-black-500));font-size:14px;line-height:20px}
+  footer p+p{margin-top:4px}
   @media(max-width:1099px){
-    .steps{grid-template-columns:repeat(3,1fr)}
-    .work{display:flex;flex-direction:column;align-items:stretch;gap:40px}.sheet{position:static;width:100%;max-width:720px;margin-inline:auto}
+    .steps{grid-template-columns:repeat(3,1fr);gap:24px 0}.steps li:nth-child(3)::after{display:none}
+    .work{display:flex;flex-direction:column;align-items:stretch;gap:64px}.block.approve{margin-top:0}.sheet{position:static}
+    .a4{max-width:640px;margin-inline:auto}
   }
   @media(max-width:767px){
-    .wrap{padding-top:24px}h1{font-size:26px;line-height:32px}
-    .steps{grid-template-columns:1fr 1fr}
-    .role,.role select{width:100%}
+    main{padding-top:32px}
+    .steps{grid-template-columns:1fr 1fr}.steps li:nth-child(3)::after{display:block}.steps li:nth-child(even)::after{display:none}
+    .role,.role .gov-select{width:100%}.role{margin:0}
+    .status-line{margin-bottom:48px}
     .before-after{grid-template-columns:1fr;gap:12px}.after{border-left:0;padding-left:0}
-    .ledger thead{display:none}.ledger table,.ledger tbody,.ledger tr,.ledger td{display:block}
-    .ledger tr{padding:12px 16px;border-bottom:1px solid rgb(var(--otl-gray-300))}.ledger tr[hidden]{display:none}
-    .ledger td{display:grid;grid-template-columns:112px 1fr;gap:12px;padding:4px 0;border:0}
-    .ledger td::before{content:attr(data-label);color:rgb(var(--txt-black-500));font-weight:400}
-    .ledger td:first-child{border:0;border-bottom:2px dashed rgb(var(--otl-gray-300));padding-bottom:8px;margin-bottom:8px}
-    .shot{grid-template-columns:1fr}.shot-head{grid-row:auto;border-right:0;border-bottom:2px dashed rgb(var(--otl-gray-300));padding-bottom:8px;margin-bottom:8px}
-    .shot-body,.shot-foot{grid-column:1;padding-left:0}
-    .summary{grid-template-columns:128px 1fr}
-    .a4{padding:32px 20px;min-height:0}.a4 .num{padding-right:16px}.a4 th:first-child,.a4 td:first-child{width:auto}
-    .watermark{font-size:72px}.watermark.stamp{inset:auto 20px 200px auto}.sign{gap:20px}
+    .shot{grid-template-columns:minmax(0,1fr)}.shot-head{grid-row:auto;padding-bottom:12px}.shot-body,.shot-foot{grid-column:1}
+    .sheet{margin-inline:-18px;padding:18px;border-radius:0}
+    .a4{padding:28px 20px;min-height:0}.a4 .gov-table .gov-num{padding-right:16px}.a4 th:first-child,.a4 td:first-child{width:auto}
+    .watermark{font-size:72px}.watermark.stamp{inset:auto 20px 180px auto}.sign{gap:20px}
   }
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   @media print{
     @page{size:A4;margin:0}
-    .skip,.demo,header,footer,.wrap>:not(.work),.work>:not(.sheet),.mark{display:none!important}
-    body{background:rgb(var(--bg-white))}
-    .wrap{width:100%;padding:0}.work{display:block;margin:0}.sheet{position:static;max-width:none}
-    .a4{box-shadow:none;min-height:290mm;padding:16mm}
+    .skip,.demo,header,footer,main>:not(.work),.work>:not(.sheet),.mark{display:none!important}
+    main.gov-container{width:100%;padding:0}.work{display:block;margin:0}.sheet{position:static;margin:0;padding:0;border-radius:0;background:rgb(var(--bg-white))}
+    .a4{max-width:none;box-shadow:none;min-height:290mm;padding:16mm}
     .a4::before{content:"DEMO: dokumen contoh, bukan rekod rasmi";margin-bottom:16px;font-weight:500}
   }
 </style>
 </head>
-<body>
+<body class="gov-page">
 <a class="skip" href="#main">Langkau ke kandungan utama</a>
 <div class="demo">DEMO: semua organisasi, nama, nombor dan dokumen ialah contoh. Bukan laman rasmi kerajaan</div>
-<header>
-  <div class="bar">
-    <div class="brand">Sistem Laporan Projek
-      <small>Syarikat contoh kepada klien kerajaan contoh · Persekitaran demo</small>
-    </div>
+<header class="gov-header">
+  <div class="gov-container gov-header-bar">
+    <div><span class="gov-brand">Sistem Laporan Projek</span><br><span class="gov-small gov-muted">Syarikat contoh kepada klien kerajaan contoh</span></div>
     <div class="role">
-      <label for="role">Peranan semasa</label>
-      <select id="role">
+      <label class="gov-label" for="role">Peranan semasa</label>
+      <select class="gov-select" id="role">
           <option value="maker">Penyedia laporan</option>
           <option value="checker" selected>Penyemak</option>
           <option value="approver">Pelulus cetakan</option>
@@ -181,29 +130,29 @@
   </div>
 </header>
 
-<main class="wrap" id="main">
-  <h1>Laporan yang memerlukan tindakan</h1>
+<main class="gov-container" id="main">
+  <h1 class="gov-heading gov-heading-md">Laporan yang memerlukan tindakan</h1>
   <p class="lead">Semak perubahan dokumen, sahkan bukti, pratonton format akhir dan luluskan cetakan mengikut peranan. Penyedia tidak boleh meluluskan laporan sendiri. Demo ini membenarkan seorang pengguna bertukar peranan. Sistem sebenar mesti menguatkuasakan ID pengguna berbeza di server.</p>
 
   <ol class="steps" aria-label="Langkah aliran kerja">
-    <li class="done"><strong>1. Pilih laporan</strong>Senarai di bawah</li>
-    <li class="now" id="stepDiff"><strong>2. Semak perubahan</strong>Terima atau tolak perubahan</li>
-    <li id="stepEvidence"><strong>3. Sahkan bukti</strong>Server, pangkalan data, perisian</li>
-    <li id="stepPreview"><strong>4. Pratonton dokumen</strong>Format sebelum cetak</li>
-    <li id="stepApprove"><strong>5. Lulus untuk cetak</strong>Pelulus berasingan</li>
-    <li id="stepSign"><strong>6. Cetak dan tandatangan</strong>Versi aktif sahaja</li>
+    <li class="done"><strong>Pilih laporan</strong>Senarai di bawah</li>
+    <li class="now" id="stepDiff"><strong>Semak perubahan</strong>Terima atau tolak perubahan</li>
+    <li id="stepEvidence"><strong>Sahkan bukti</strong>Server, pangkalan data, perisian</li>
+    <li id="stepPreview"><strong>Pratonton dokumen</strong>Format sebelum cetak</li>
+    <li id="stepApprove"><strong>Lulus untuk cetak</strong>Pelulus berasingan</li>
+    <li id="stepSign"><strong>Cetak dan tandatangan</strong>Versi aktif sahaja</li>
   </ol>
 
   <p class="status-line" id="statusLine" aria-live="polite">Peranan Penyemak: semak perubahan dan bukti. Butang kelulusan cetakan dikunci untuk peranan ini.</p>
 
   <section aria-labelledby="queueTitle">
     <div class="queue-head"><div>
-    <h2 id="queueTitle">Senarai laporan</h2>
-    <p class="muted">Jumlah rekod contoh: <strong id="queueCount">4</strong>. Tapis ikut status atau cari nombor rujukan. Data contoh untuk prototaip.</p></div>
+    <h2 class="gov-heading gov-heading-xs" id="queueTitle">Senarai laporan</h2>
+    <p class="gov-muted">Jumlah rekod contoh: <strong id="queueCount">4</strong>. Tapis ikut status atau cari nombor rujukan. Data contoh untuk prototaip.</p></div>
     <div class="toolbar">
       <div class="field">
-        <label for="filterStatus">Status</label>
-        <select id="filterStatus">
+        <label class="gov-label" for="filterStatus">Status</label>
+        <select class="gov-select" id="filterStatus">
           <option value="">Semua status</option>
           <option>Menunggu semakan perubahan</option>
           <option>Menunggu bukti</option>
@@ -212,13 +161,13 @@
         </select>
       </div>
       <div class="field">
-        <label for="searchRef">Cari rujukan</label>
-        <input id="searchRef" type="search" placeholder="Contoh: LAP-2026-12">
+        <label class="gov-label" for="searchRef">Cari rujukan</label>
+        <input class="gov-input" id="searchRef" type="search" placeholder="Contoh: LAP-2026-12">
       </div>
     </div>
     </div>
-    <div class="table-wrap ledger">
-      <table aria-labelledby="queueTitle">
+    <div class="gov-table-wrap">
+      <table class="gov-table gov-table-records" aria-labelledby="queueTitle">
         <thead><tr>
           <th scope="col">Rujukan</th><th scope="col">Laporan</th><th scope="col">Tempoh</th>
           <th scope="col">Status</th><th scope="col">Pemilik tindakan</th><th scope="col">Tindakan seterusnya</th>
@@ -226,40 +175,40 @@
         <tbody id="queueBody">
           <tr data-status="Menunggu semakan perubahan" data-ref="LAP-2026-12-TKT">
             <td data-label="Rujukan">LAP-2026-12-TKT</td>
-            <td data-label="Laporan"><span><strong>Laporan tiket bulanan</strong><br><span class="muted">Projek contoh A · Versi 4</span></span></td>
+            <td data-label="Laporan"><span><strong>Laporan tiket bulanan</strong><br><span class="gov-muted">Projek contoh A · Versi 4</span></span></td>
             <td data-label="Tempoh">1–31 Dis 2026</td>
-            <td data-label="Status"><span class="tag tag-warning">Menunggu semakan perubahan</span></td>
+            <td data-label="Status"><span class="gov-tag gov-tag-warning">Menunggu semakan perubahan</span></td>
             <td data-label="Pemilik">Penyemak</td>
             <td data-label="Seterusnya"><a href="#detail">Semak 3 perubahan</a></td>
           </tr>
           <tr data-status="Menunggu bukti" data-ref="LAP-2026-12-HDR">
             <td data-label="Rujukan">LAP-2026-12-HDR</td>
-            <td data-label="Laporan"><span><strong>Laporan kehadiran bulanan</strong><br><span class="muted">Projek contoh A · Versi 2</span></span></td>
+            <td data-label="Laporan"><span><strong>Laporan kehadiran bulanan</strong><br><span class="gov-muted">Projek contoh A · Versi 2</span></span></td>
             <td data-label="Tempoh">1–31 Dis 2026</td>
-            <td data-label="Status"><span class="tag tag-warning">Menunggu bukti</span></td>
+            <td data-label="Status"><span class="gov-tag gov-tag-warning">Menunggu bukti</span></td>
             <td data-label="Pemilik">Penyedia</td>
             <td data-label="Seterusnya">Lengkapkan PDF kehadiran</td>
           </tr>
           <tr data-status="Menunggu kelulusan cetakan" data-ref="LAP-2026-W50-TKT">
             <td data-label="Rujukan">LAP-2026-W50-TKT</td>
-            <td data-label="Laporan"><span><strong>Laporan tiket mingguan</strong><br><span class="muted">Projek contoh B · Versi 3</span></span></td>
+            <td data-label="Laporan"><span><strong>Laporan tiket mingguan</strong><br><span class="gov-muted">Projek contoh B · Versi 3</span></span></td>
             <td data-label="Tempoh">7–13 Dis 2026</td>
-            <td data-label="Status"><span class="tag tag-blue">Menunggu kelulusan cetakan</span></td>
+            <td data-label="Status"><span class="gov-tag gov-tag-primary">Menunggu kelulusan cetakan</span></td>
             <td data-label="Pemilik">Pelulus</td>
             <td data-label="Seterusnya">Semak pratonton akhir</td>
           </tr>
           <tr data-status="Siap ditandatangan" data-ref="LAP-2026-11-TKT">
             <td data-label="Rujukan">LAP-2026-11-TKT</td>
-            <td data-label="Laporan"><span><strong>Laporan tiket bulanan</strong><br><span class="muted">Projek contoh A · Versi akhir</span></span></td>
+            <td data-label="Laporan"><span><strong>Laporan tiket bulanan</strong><br><span class="gov-muted">Projek contoh A · Versi akhir</span></span></td>
             <td data-label="Tempoh">1–30 Nov 2026</td>
-            <td data-label="Status"><span class="tag tag-success">Siap ditandatangan</span></td>
+            <td data-label="Status"><span class="gov-tag gov-tag-success">Siap ditandatangan</span></td>
             <td data-label="Pemilik">Tiada</td>
             <td data-label="Seterusnya">Lihat rekod audit</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="small muted" id="emptyQueue" hidden>Tiada laporan sepadan dengan tapisan ini. Kosongkan carian atau pilih semua status.</p>
+    <p class="gov-small small gov-muted" id="emptyQueue" hidden>Tiada laporan sepadan dengan tapisan ini. Kosongkan carian atau pilih semua status.</p>
   </section>
 
   <div class="work">
@@ -267,13 +216,13 @@
   <section class="block" id="detail" aria-labelledby="detailTitle">
     <div class="detail-head">
       <div>
-        <h2 id="detailTitle">Laporan tiket bulanan</h2>
-        <p class="muted small">LAP-2026-12-TKT · Projek contoh A · Template organisasi contoh versi 7 · Dokumen versi <strong id="docVersion">4</strong></p>
+        <h2 class="gov-heading gov-heading-xs" id="detailTitle">Laporan tiket bulanan</h2>
+        <p class="gov-muted gov-small small">LAP-2026-12-TKT · Projek contoh A · Template organisasi contoh versi 7 · Dokumen versi <strong id="docVersion">4</strong></p>
       </div>
-      <span class="tag tag-warning" id="reportStatus">Menunggu semakan perubahan</span>
+      <span class="gov-tag gov-tag-warning" id="reportStatus">Menunggu semakan perubahan</span>
     </div>
 
-    <dl class="summary">
+    <dl class="gov-summary">
       <dt>Tempoh laporan</dt><dd id="periodText">1–31 Disember 2026</dd>
       <dt>Data setakat</dt><dd>31 Disember 2026, 11.59 malam</dd>
       <dt>Tarikh dijana</dt><dd>2 Januari 2027, 9.14 pagi (contoh)</dd>
@@ -283,32 +232,32 @@
       <dt>Hash dokumen</dt><dd><code id="hashText">sha256: contoh-9f2c…a41d</code></dd>
     </dl>
 
-    <div class="alert alert-info">
+    <div class="gov-alert">
       <strong>Tarikh tidak boleh diundur.</strong>
       Tukar tempoh semasa draf akan jana versi baharu dan kira semula KPI. Jika sudah lulus untuk cetak, kelulusan itu terbatal. Jika sudah ditandatangan, perubahan hanya melalui addendum.
     </div>
 
     <div class="toolbar" style="margin-top:16px">
       <div class="field">
-        <label for="newPeriod">Tukar tempoh laporan</label>
-        <select id="newPeriod">
+        <label class="gov-label" for="newPeriod">Tukar tempoh laporan</label>
+        <select class="gov-select" id="newPeriod">
           <option value="1–31 Disember 2026">1–31 Disember 2026</option>
           <option value="1–30 November 2026">1–30 November 2026</option>
           <option value="1 Januari–31 Disember 2026">1 Januari–31 Disember 2026</option>
         </select>
       </div>
       <div class="field" style="flex:1;min-width:240px">
-        <label for="periodReason">Sebab perubahan</label>
-        <input id="periodReason" type="text" placeholder="Contoh: klien minta laporan tahunan">
+        <label class="gov-label" for="periodReason">Sebab perubahan</label>
+        <input class="gov-input" id="periodReason" type="text" placeholder="Contoh: klien minta laporan tahunan">
       </div>
-      <button class="btn btn-secondary" id="changePeriod" type="button">Jana versi baharu</button>
+      <button class="gov-btn gov-btn-secondary" id="changePeriod" type="button">Jana versi baharu</button>
     </div>
-    <p class="small muted" id="periodHelp" style="margin-top:8px">Hanya Penyedia boleh tukar tempoh. Sebab wajib diisi dan akan masuk rekod audit.</p>
+    <p class="gov-small small gov-muted" id="periodHelp" style="margin-top:8px">Hanya Penyedia boleh tukar tempoh. Sebab wajib diisi dan akan masuk rekod audit.</p>
   </section>
 
   <section class="block" aria-labelledby="diffTitle">
-    <h2 id="diffTitle">Semak perubahan dokumen</h2>
-    <p class="muted">Fail DOCX yang dimuat naik menjadi versi baharu, bukan timpa versi lama. Nombor yang diedit dalam dokumen tidak diterima tanpa semakan rekod sumber.</p>
+    <h2 class="gov-heading gov-heading-xs" id="diffTitle">Semak perubahan dokumen</h2>
+    <p class="gov-muted">Fail DOCX yang dimuat naik menjadi versi baharu, bukan timpa versi lama. Nombor yang diedit dalam dokumen tidak diterima tanpa semakan rekod sumber.</p>
 
     <article class="diff" data-diff="sla" id="ubah-1">
       <h3>Perubahan 1: jumlah tiket selesai dalam SLA</h3>
@@ -316,11 +265,11 @@
         <div class="before"><h4>Rekod sumber disahkan</h4><p><strong>119 daripada 120</strong> tiket selesai dalam SLA.</p></div>
         <div class="after"><h4>DOCX dimuat naik klien contoh</h4><p><strong>120 daripada 120</strong> tiket selesai dalam SLA.</p></div>
       </div>
-      <div class="alert"><strong>Semakan silang gagal.</strong> Satu tiket direkodkan lewat dalam sistem sumber. Perubahan nombor ini tidak boleh diterima dalam demo ini.</div>
+      <div class="gov-alert gov-alert-warning"><strong>Semakan silang gagal.</strong> Satu tiket direkodkan lewat dalam sistem sumber. Perubahan nombor ini tidak boleh diterima dalam demo ini.</div>
       <div class="actions">
-        <button class="btn" type="button" disabled title="Nombor tidak disahkan oleh rekod sumber">Terima 120/120</button>
-        <button class="btn btn-secondary diff-action" type="button" data-action="Tolak perubahan SLA dan kekalkan 119/120">Tolak dan kekalkan 119/120</button>
-        <span class="small muted diff-result">Belum diputuskan</span>
+        <button class="gov-btn gov-btn-primary" type="button" disabled title="Nombor tidak disahkan oleh rekod sumber">Terima 120/120</button>
+        <button class="gov-btn gov-btn-secondary diff-action" type="button" data-action="Tolak perubahan SLA dan kekalkan 119/120">Tolak dan kekalkan 119/120</button>
+        <span class="gov-small small gov-muted diff-result">Belum diputuskan</span>
       </div>
     </article>
 
@@ -330,11 +279,11 @@
         <div class="before"><h4>Teks versi 3</h4><p>Sebanyak <strong>118 daripada 120</strong> tiket selesai dalam SLA.</p></div>
         <div class="after"><h4>Cadangan sistem selepas semakan silang</h4><p>Sebanyak <strong>119 daripada 120</strong> tiket selesai dalam SLA.</p></div>
       </div>
-      <p class="small muted">Sistem kesan ringkasan ini tidak sepadan dengan angka SLA yang disahkan.</p>
+      <p class="gov-small small gov-muted">Sistem kesan ringkasan ini tidak sepadan dengan angka SLA yang disahkan.</p>
       <div class="actions">
-        <button class="btn diff-action" type="button" data-action="Terima pembetulan ringkasan kepada 119/120">Terima pembetulan 119/120</button>
-        <button class="btn btn-secondary diff-action" type="button" data-action="Tolak pembetulan ringkasan">Tolak perubahan</button>
-        <span class="small muted diff-result">Belum diputuskan</span>
+        <button class="gov-btn gov-btn-primary diff-action" type="button" data-action="Terima pembetulan ringkasan kepada 119/120">Terima pembetulan 119/120</button>
+        <button class="gov-btn gov-btn-secondary diff-action" type="button" data-action="Tolak pembetulan ringkasan">Tolak perubahan</button>
+        <span class="gov-small small gov-muted diff-result">Belum diputuskan</span>
       </div>
     </article>
 
@@ -344,17 +293,17 @@
         <div class="before"><h4>Template semasa</h4><p>Tajuk laporan di tengah, jadual ringkasan selepas perenggan pengenalan.</p></div>
         <div class="after"><h4>Keutamaan klien contoh</h4><p>Tajuk di kiri, jadual ringkasan terus selepas tajuk, nombor rujukan di kaki halaman.</p></div>
       </div>
-      <p class="small muted">Jika diterima, keutamaan ini disimpan pada profil template projek untuk laporan seterusnya.</p>
+      <p class="gov-small small gov-muted">Jika diterima, keutamaan ini disimpan pada profil template projek untuk laporan seterusnya.</p>
       <div class="actions">
-        <button class="btn diff-action" type="button" data-action="Terima keutamaan format dan simpan pada template projek">Terima dan simpan keutamaan</button>
-        <button class="btn btn-secondary diff-action" type="button" data-action="Tolak keutamaan format">Tolak perubahan</button>
-        <span class="small muted diff-result">Belum diputuskan</span>
+        <button class="gov-btn gov-btn-primary diff-action" type="button" data-action="Terima keutamaan format dan simpan pada template projek">Terima dan simpan keutamaan</button>
+        <button class="gov-btn gov-btn-secondary diff-action" type="button" data-action="Tolak keutamaan format">Tolak perubahan</button>
+        <span class="gov-small small gov-muted diff-result">Belum diputuskan</span>
       </div>
     </article>
 
     <article class="diff">
       <h3>Konflik muat naik: dua fail berdasarkan versi 3</h3>
-      <p class="muted">Pilih nilai yang akan masuk versi gabungan. Pilihan dan sebabnya direkodkan, fail asal tidak dipadam.</p>
+      <p class="gov-muted">Pilih nilai yang akan masuk versi gabungan. Pilihan dan sebabnya direkodkan, fail asal tidak dipadam.</p>
       <div class="before-after">
         <div class="before"><h4>Fail A contoh</h4><p>Kehadiran disahkan: <strong>42 orang</strong></p></div>
         <div class="after"><h4>Fail B contoh</h4><p>Kehadiran disahkan: <strong>43 orang</strong></p></div>
@@ -368,31 +317,31 @@
         </div>
       </fieldset>
       <div class="actions">
-        <button class="btn" id="mergeBtn" type="button">Sahkan gabungan</button>
-        <span class="small muted" id="mergeResult">Belum digabungkan</span>
+        <button class="gov-btn gov-btn-primary" id="mergeBtn" type="button">Sahkan gabungan</button>
+        <span class="gov-small small gov-muted" id="mergeResult">Belum digabungkan</span>
       </div>
     </article>
   </section>
 
   <section class="block" aria-labelledby="evidenceTitle">
-    <h2 id="evidenceTitle">Bukti keadaan server, pangkalan data dan perisian</h2>
-    <p class="muted">Screenshot ialah bukti sokongan, bukan bukti tunggal. Setiap bukti ada masa tangkapan, sumber, hash dan status redaksi. Bukti baharu menjadi versi baharu.</p>
+    <h2 class="gov-heading gov-heading-xs" id="evidenceTitle">Bukti keadaan server, pangkalan data dan perisian</h2>
+    <p class="gov-muted">Screenshot ialah bukti sokongan, bukan bukti tunggal. Setiap bukti ada masa tangkapan, sumber, hash dan status redaksi. Bukti baharu menjadi versi baharu.</p>
 
     <div class="evidence">
       <article class="shot">
         <div class="shot-head">EVD-SRV-001<span>Server contoh</span></div>
         <div class="shot-body">Status: Beroperasi<br>Uptime: 99.9% (contoh)<br>CPU: 38% · RAM: 61%<br>Host: <span class="redact">disembunyikan</span><br>IP dalaman: <span class="redact">disembunyikan</span></div>
-        <div class="shot-foot">Ditangkap 31 Dis 2026, 11.40 malam<br><code>sha256: contoh-srv-81ab</code><br><span class="tag tag-warning evidence-tag">Belum disahkan</span></div>
+        <div class="shot-foot">Ditangkap 31 Dis 2026, 11.40 malam<br><code>sha256: contoh-srv-81ab</code><br><span class="gov-tag gov-tag-warning evidence-tag">Belum disahkan</span></div>
       </article>
       <article class="shot">
         <div class="shot-head">EVD-DB-001<span>Database contoh</span></div>
         <div class="shot-body">Status: Beroperasi<br>Sambungan aktif: 24<br>Backup terakhir: Berjaya<br>Pengguna: <span class="redact">disembunyikan</span><br>Token: <span class="redact">disembunyikan</span></div>
-        <div class="shot-foot">Ditangkap 31 Dis 2026, 11.42 malam<br><code>sha256: contoh-db-42cd</code><br><span class="tag tag-warning evidence-tag">Belum disahkan</span></div>
+        <div class="shot-foot">Ditangkap 31 Dis 2026, 11.42 malam<br><code>sha256: contoh-db-42cd</code><br><span class="gov-tag gov-tag-warning evidence-tag">Belum disahkan</span></div>
       </article>
       <article class="shot">
         <div class="shot-head">EVD-SW-001<span>Software contoh</span></div>
         <div class="shot-body">Sistem operasi: Kemas kini<br>Web server: Beroperasi<br>Runtime: Versi disokong<br>Antivirus: Aktif<br>URL admin: <span class="redact">disembunyikan</span></div>
-        <div class="shot-foot">Ditangkap 31 Dis 2026, 11.45 malam<br><code>sha256: contoh-sw-77ef</code><br><span class="tag tag-warning evidence-tag">Belum disahkan</span></div>
+        <div class="shot-foot">Ditangkap 31 Dis 2026, 11.45 malam<br><code>sha256: contoh-sw-77ef</code><br><span class="gov-tag gov-tag-warning evidence-tag">Belum disahkan</span></div>
       </article>
     </div>
 
@@ -405,8 +354,8 @@
       </div>
     </fieldset>
     <div class="actions">
-      <button class="btn" id="verifyEvidence" type="button" disabled>Sahkan 3 bukti</button>
-      <span class="small muted" id="evidenceHelp">Lengkapkan senarai semak redaksi dahulu. Hanya Penyemak boleh sahkan bukti.</span>
+      <button class="gov-btn gov-btn-primary" id="verifyEvidence" type="button" disabled>Sahkan 3 bukti</button>
+      <span class="gov-small small gov-muted" id="evidenceHelp">Lengkapkan senarai semak redaksi dahulu. Hanya Penyemak boleh sahkan bukti.</span>
     </div>
   </section>
   </div>
@@ -416,7 +365,7 @@
         <div class="watermark" id="watermark">DRAF</div>
         <h3 class="title">Laporan Tiket Bulanan<a class="mark" data-mark="template" href="#ubah-3" aria-label="Lihat perubahan 3">3</a></h3>
         <p class="org">Projek contoh A · Organisasi contoh<br>Rujukan LAP-2026-12-TKT · Versi <span id="previewVersion">4</span></p>
-        <dl class="summary">
+        <dl class="gov-summary">
           <dt>Tempoh laporan</dt><dd id="previewPeriod">1–31 Disember 2026</dd>
           <dt>Data setakat</dt><dd>31 Disember 2026, 11.59 malam</dd>
           <dt>Tarikh dijana</dt><dd>2 Januari 2027 (contoh)</dd>
@@ -424,14 +373,14 @@
         </dl>
         <h3 class="part">Ringkasan prestasi</h3>
         <p>Sebanyak <strong>119 daripada 120</strong> tiket contoh selesai dalam SLA. Satu tiket lewat direkodkan dan tindakan susulan dinyatakan dalam lampiran contoh.<a class="mark" data-mark="summary" href="#ubah-2" aria-label="Lihat perubahan 2">2</a></p>
-        <div class="table-wrap">
-          <table>
+        <div class="gov-table-wrap">
+          <table class="gov-table">
             <caption>Petunjuk utama contoh</caption>
-            <thead><tr><th scope="col">Petunjuk</th><th scope="col" class="num">Jumlah</th><th scope="col">Catatan</th></tr></thead>
+            <thead><tr><th scope="col">Petunjuk</th><th scope="col" class="gov-num">Jumlah</th><th scope="col">Catatan</th></tr></thead>
             <tbody>
-              <tr><td data-label="Petunjuk">Tiket diterima</td><td data-label="Jumlah" class="num">120</td><td data-label="Catatan">Rekod sumber contoh</td></tr>
-              <tr><td data-label="Petunjuk">Selesai dalam SLA<a class="mark" data-mark="sla" href="#ubah-1" aria-label="Lihat perubahan 1">1</a></td><td data-label="Jumlah" class="num">119</td><td data-label="Catatan">Disahkan penyemak</td></tr>
-              <tr><td data-label="Petunjuk">Lewat</td><td data-label="Jumlah" class="num">1</td><td data-label="Catatan">Tindakan susulan dilampirkan</td></tr>
+              <tr><td data-label="Petunjuk">Tiket diterima</td><td data-label="Jumlah" class="gov-num">120</td><td data-label="Catatan">Rekod sumber contoh</td></tr>
+              <tr><td data-label="Petunjuk">Selesai dalam SLA<a class="mark" data-mark="sla" href="#ubah-1" aria-label="Lihat perubahan 1">1</a></td><td data-label="Jumlah" class="gov-num">119</td><td data-label="Catatan">Disahkan penyemak</td></tr>
+              <tr><td data-label="Petunjuk">Lewat</td><td data-label="Jumlah" class="gov-num">1</td><td data-label="Catatan">Tindakan susulan dilampirkan</td></tr>
             </tbody>
           </table>
         </div>
@@ -439,46 +388,46 @@
           <div>Disediakan oleh<br><strong>Penyedia contoh</strong><br>Tarikh:</div>
           <div>Disahkan oleh klien contoh<br><strong>Nama dan jawatan</strong><br>Tarikh:</div>
         </div>
-        <p class="small muted foot">Muka surat 1 daripada 1 dalam pratonton demo · Hash <span id="previewHash">contoh-9f2c…a41d</span></p>
+        <p class="gov-small small gov-muted foot">Muka surat 1 daripada 1 dalam pratonton demo · Hash <span id="previewHash">contoh-9f2c…a41d</span></p>
       </article>
   </div>
 
   <section class="approve block" aria-labelledby="previewTitle">
-    <h2 id="previewTitle">Pratonton dokumen sebelum cetak</h2>
-    <p class="muted">Klien semak format pada pratonton ini sebelum salinan dicetak. Selagi belum lulus untuk cetak, dokumen ditanda DRAF.</p>
-    <div class="alert" id="approvalAlert">
+    <h2 class="gov-heading gov-heading-xs" id="previewTitle">Pratonton dokumen sebelum cetak</h2>
+    <p class="gov-muted">Klien semak format pada pratonton ini sebelum salinan dicetak. Selagi belum lulus untuk cetak, dokumen ditanda DRAF.</p>
+    <div class="gov-alert gov-alert-warning" id="approvalAlert">
       <strong>Belum boleh cetak versi rasmi.</strong>
       Selesaikan perubahan, gabungan konflik dan pengesahan bukti, kemudian Pelulus berasingan luluskan cetakan.
     </div>
     <div class="actions">
-      <button class="btn" id="approvePrint" type="button" disabled>Luluskan untuk cetak</button>
-      <button class="btn btn-secondary" id="printBtn" type="button" disabled>Cetak versi diluluskan</button>
-      <button class="btn btn-secondary" id="signBtn" type="button" disabled>Rekod tandatangan klien (simulasi)</button>
+      <button class="gov-btn gov-btn-primary" id="approvePrint" type="button" disabled>Luluskan untuk cetak</button>
+      <button class="gov-btn gov-btn-secondary" id="printBtn" type="button" disabled>Cetak versi diluluskan</button>
+      <button class="gov-btn gov-btn-secondary" id="signBtn" type="button" disabled>Rekod tandatangan klien (simulasi)</button>
     </div>
     <div class="actions" aria-label="Eksport simulasi">
-      <button class="btn btn-secondary export-btn" type="button" data-format="PDF">Eksport PDF (simulasi)</button>
-      <button class="btn btn-secondary export-btn" type="button" data-format="DOCX">Eksport DOCX (simulasi)</button>
-      <button class="btn btn-secondary export-btn" type="button" data-format="PNG">Eksport PNG (simulasi)</button>
-      <button class="btn btn-secondary export-btn" type="button" data-format="Excel">Eksport Excel (simulasi)</button>
+      <button class="gov-btn gov-btn-secondary export-btn" type="button" data-format="PDF">Eksport PDF (simulasi)</button>
+      <button class="gov-btn gov-btn-secondary export-btn" type="button" data-format="DOCX">Eksport DOCX (simulasi)</button>
+      <button class="gov-btn gov-btn-secondary export-btn" type="button" data-format="PNG">Eksport PNG (simulasi)</button>
+      <button class="gov-btn gov-btn-secondary export-btn" type="button" data-format="Excel">Eksport Excel (simulasi)</button>
     </div>
-    <p class="small muted">Butang eksport dalam demo ini hanya merekod simulasi dalam audit. Tiada fail sebenar dihasilkan dan tiada data dihantar ke mana-mana.</p>
+    <p class="gov-small small gov-muted">Butang eksport dalam demo ini hanya merekod simulasi dalam audit. Tiada fail sebenar dihasilkan dan tiada data dihantar ke mana-mana.</p>
   </section>
   </div>
 
   <section class="block" aria-labelledby="auditTitle">
-    <h2 id="auditTitle">Rekod audit</h2>
-    <p class="muted">Setiap keputusan dalam demo ini ditambah di sini dengan peranan semasa.</p>
+    <h2 class="gov-heading gov-heading-xs" id="auditTitle">Rekod audit</h2>
+    <p class="gov-muted">Setiap keputusan dalam demo ini ditambah di sini dengan peranan semasa.</p>
     <ol class="timeline" id="auditList">
-      <li><strong>Sistem menjana versi 4</strong><br><span class="muted small">2 Jan 2027, 9.14 pagi · Data contoh · Hash <span>contoh-9f2c…a41d</span></span></li>
-      <li><strong>Klien contoh memuat naik DOCX pembetulan</strong><br><span class="muted small">2 Jan 2027, 10.02 pagi · Fail menjadi versi semakan, versi asal kekal</span></li>
-      <li><strong>Semakan silang kesan angka ringkasan lapuk</strong><br><span class="muted small">2 Jan 2027, 10.03 pagi · 118/120 tidak sepadan rekod sumber 119/120</span></li>
+      <li><strong>Sistem menjana versi 4</strong><br><span class="gov-muted gov-small small">2 Jan 2027, 9.14 pagi · Data contoh · Hash <span>contoh-9f2c…a41d</span></span></li>
+      <li><strong>Klien contoh memuat naik DOCX pembetulan</strong><br><span class="gov-muted gov-small small">2 Jan 2027, 10.02 pagi · Fail menjadi versi semakan, versi asal kekal</span></li>
+      <li><strong>Semakan silang kesan angka ringkasan lapuk</strong><br><span class="gov-muted gov-small small">2 Jan 2027, 10.03 pagi · 118/120 tidak sepadan rekod sumber 119/120</span></li>
     </ol>
   </section>
 </main>
 
 <footer>
-  <div class="bar">
-    <p>Prototaip mode sistem dalaman ikut skill govstyle-my. Warna ialah fallback token anggaran untuk demo, bukan pengesahan pematuhan MYDS atau SPLaSK.</p>
+  <div class="gov-container">
+    <p>Prototaip mode sistem dalaman ikut skill govstyle-my. Nilai token dibaca daripada pakej @govtechmy/myds-style 1.0.0. Ini bukan pengesahan pematuhan MYDS atau SPLaSK.</p>
     <p>Data contoh sahaja · Tiada sambungan ke server, database atau sistem tiket sebenar</p>
   </div>
 </footer>
@@ -502,7 +451,7 @@
   function setStatus(text){ $('statusLine').textContent = text; }
   function audit(action){
     const li = document.createElement('li');
-    li.innerHTML = '<strong></strong><br><span class="muted small"></span>';
+    li.innerHTML = '<strong></strong><br><span class="gov-muted gov-small small"></span>';
     li.querySelector('strong').textContent = action;
     li.querySelector('span').textContent = nowText() + ' · Peranan: ' + roleNames[state.role] + ' · Demo';
     $('auditList').prepend(li);
@@ -542,14 +491,14 @@
 
     if(state.signed){
       $('reportStatus').textContent = 'Siap ditandatangan (simulasi)';
-      $('reportStatus').className = 'tag tag-success';
+      $('reportStatus').className = 'gov-tag gov-tag-success';
     } else if(state.approved){
       $('reportStatus').textContent = 'Diluluskan untuk cetak';
-      $('reportStatus').className = 'tag tag-success';
+      $('reportStatus').className = 'gov-tag gov-tag-success';
     } else if(readyForApproval()){
       $('reportStatus').textContent = 'Menunggu kelulusan cetakan';
-      $('reportStatus').className = 'tag tag-blue';
-      $('approvalAlert').className = 'alert alert-info';
+      $('reportStatus').className = 'gov-tag gov-tag-primary';
+      $('approvalAlert').className = 'gov-alert';
       $('approvalAlert').innerHTML = '<strong>Semakan selesai.</strong> Tukar peranan kepada Pelulus cetakan untuk luluskan versi ini. Penyedia dan Penyemak tidak boleh luluskan sendiri.';
     }
   }
@@ -608,7 +557,7 @@
     state.evidenceVerified = true;
     document.querySelectorAll('.evidence-tag').forEach(tag => {
       tag.textContent = 'Disahkan';
-      tag.className = 'tag tag-success evidence-tag';
+      tag.className = 'gov-tag gov-tag-success evidence-tag';
     });
     audit('Sahkan 3 bukti server, pangkalan data dan perisian selepas semakan redaksi');
     setStatus('Bukti disahkan. Pratonton dokumen sedia untuk kelulusan cetakan apabila semua perubahan selesai.');
@@ -630,11 +579,11 @@
     document.querySelectorAll('.redact-check').forEach(el => { el.checked = false; });
     document.querySelectorAll('.evidence-tag').forEach(tag => {
       tag.textContent = 'Belum disahkan';
-      tag.className = 'tag tag-warning evidence-tag';
+      tag.className = 'gov-tag gov-tag-warning evidence-tag';
     });
     $('reviewDate').textContent = 'Belum selesai';
     $('reportStatus').textContent = 'Menunggu semakan perubahan';
-    $('reportStatus').className = 'tag tag-warning';
+    $('reportStatus').className = 'gov-tag gov-tag-warning';
     const hash = 'contoh-' + state.version + 'f2c…a41d';
     $('hashText').textContent = 'sha256: ' + hash;
     $('previewHash').textContent = hash;
@@ -646,7 +595,7 @@
     $('printSignDate').textContent = 'Belum dicetak · Belum ditandatangan';
     $('watermark').textContent = 'DRAF';
     $('previewStatus').textContent = 'Draf untuk semakan';
-    $('approvalAlert').className = 'alert';
+    $('approvalAlert').className = 'gov-alert gov-alert-warning';
     $('approvalAlert').innerHTML = '<strong>Versi baharu dijana.</strong> Perubahan, gabungan, bukti dan kelulusan cetakan sebelumnya telah direset. Semua semakan perlu dibuat semula.';
     audit('Jana versi ' + state.version + ' untuk tempoh ' + $('newPeriod').value + '. Sebab: ' + reason);
     setStatus('Versi ' + state.version + ' dijana dalam demo. Perubahan, gabungan dan bukti telah direset. KPI dianggap dikira semula dan semua semakan perlu dibuat semula.');
@@ -658,7 +607,7 @@
     $('approvalDate').textContent = nowText() + ' oleh Pelulus contoh';
     $('watermark').textContent = 'LULUS CETAK';
     $('previewStatus').textContent = 'Diluluskan untuk cetak';
-    $('approvalAlert').className = 'alert alert-success';
+    $('approvalAlert').className = 'gov-alert gov-alert-success';
     $('approvalAlert').innerHTML = '<strong>Diluluskan untuk cetak.</strong> Hanya versi ' + state.version + ' ini aktif untuk cetakan dan tandatangan.';
     audit('Luluskan versi ' + state.version + ' untuk cetak');
     setStatus('Versi ' + state.version + ' diluluskan untuk cetak. Tukar kepada Penyedia atau Pelulus untuk cetak.');

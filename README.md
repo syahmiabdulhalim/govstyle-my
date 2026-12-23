@@ -10,7 +10,7 @@ GovStyle MY combines MYDS-inspired foundations with anti-AI-slop discipline for 
 
 ![Report example: a draft A4 document on the left with numbered changes, and the review of each change on the right](docs/sistem-laporan.png)
 
-![Badan Khairat example: one claim waiting for a document, above a ruled ledger of records needing action](docs/badan-khairat.png)
+![Badan Khairat example: one claim waiting for a document, beside the counts waiting for action and above the record table](docs/badan-khairat.png)
 
 *Screenshots of the bundled examples. All records are demo data.*
 
@@ -107,7 +107,7 @@ Defaults AI models fall into, blocked unless there is a recorded reason:
 - [Badan Khairat AJK queue](examples/badan-khairat/index.html) — community-service mode with example members, fee status, and claim actions. Clearly labelled demo data, no official branding.
 - [Government-client report workflow](examples/sistem-laporan/index.html) — internal-system mode with role separation, document diff, conflict merge, evidence redaction, A4 preview, print gating, and audit timeline.
 
-Open either file in a browser, or start from the [showcase site](site/index.html). Both are standalone prototypes with approximate fallback tokens, not official MYDS token imports.
+Open either file in a browser, or start from the [showcase site](site/index.html). Both are prototypes. They use light-mode token values read from `@govtechmy/myds-style` 1.0.0 and the starter components in this skill, not the official MYDS React components.
 
 ## govlint
 
@@ -154,7 +154,8 @@ govstyle-my/
 │       │   ├── laravel-vue.md
 │       │   └── audit-checklist.md
 │       ├── assets/
-│       │   └── gov-components.css
+│       │   ├── gov-components.css
+│       │   └── myds-tokens.css
 │       └── scripts/
 │           └── govlint.mjs
 ├── examples/
@@ -165,6 +166,7 @@ govstyle-my/
 │   └── prompts.md
 └── docs/
     ├── badan-khairat.png
+    ├── senarai-laporan.png
     ├── sistem-laporan.png
     └── publishing.md
 ```

@@ -5,7 +5,9 @@
 - Added Claude Code plugin manifest and marketplace entry.
 - README now documents Claude Code plugin installation and namespaced invocation.
 
-- Redesigned both examples and the showcase around ruled ledgers, numbered receipt stubs, and the A4 document, and replaced the preview illustration with real screenshots.
+- Redesigned both examples and the showcase to follow the MYDS look, and replaced the preview illustration with real screenshots.
+- Added `myds-tokens.css`, light-mode values read from `@govtechmy/myds-style` 1.0.0, and rebuilt `gov-components.css` on MYDS component anatomy. The examples now use both files.
+- Added a description of the MYDS look to the foundation reference.
 - Bundled Poppins and Inter for the examples.
 - Added rules and govlint warnings for nested boxes and fonts that are named but not loaded.
 - Report example now prints only the A4 document, with a demo label, instead of the whole application.
