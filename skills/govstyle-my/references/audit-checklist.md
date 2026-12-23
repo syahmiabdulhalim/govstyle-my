@@ -39,7 +39,7 @@ Run this before handover. A floor failure blocks the handover. A craft failure g
 
 ## Craft: MYDS foundation
 
-- [ ] Poppins headings and Inter body text, with body text at 16px for public use and no smaller than 14px in dense tables.
+- [ ] Poppins headings and Inter body text, both actually loaded, with body text at 16px for public use and no smaller than 14px in dense tables.
 - [ ] Content caps at 1280px and long reading text at 640px, on the 12-8-4 grid.
 - [ ] Semantic tokens drive colour. No guessed official blue and no decorative gradient.
 - [ ] Corners stay within 4px to 14px and shadows stay light enough that borders carry the hierarchy.
@@ -47,7 +47,7 @@ Run this before handover. A floor failure blocks the handover. A craft failure g
 
 ## Craft: anti-AI-slop
 
-- [ ] No gradient hero, glass panel, glowing blob, bento grid for ordinary records or card inside a card.
+- [ ] No gradient hero, glass panel, glowing blob, bento grid for ordinary records, card inside a card, box around every section or row of equal stat cards above a queue.
 - [ ] No tracked capital eyebrow above every heading and no single coloured word in a headline.
 - [ ] No fake statistics, invented testimonials, avatar stacks or smiling stock-photo people.
 - [ ] Copy is plain, specific and verb first, with abbreviations explained on first use.

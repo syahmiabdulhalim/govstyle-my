@@ -1,6 +1,6 @@
 # Examples
 
-Both examples are standalone HTML prototypes. Open them directly in a browser.
+Both examples are HTML prototypes with no build step. Open them directly in a browser. They load Poppins and Inter from `fonts/`, both under the SIL Open Font License.
 
 - `badan-khairat/index.html` shows community-service mode: familiar structure, the body's own identity, labelled example data, and no official government branding.
 - `sistem-laporan/index.html` shows internal-system mode: queue, guided workflow, role separation, document diff, conflict merge, evidence redaction, A4 preview, print gating, and audit timeline.

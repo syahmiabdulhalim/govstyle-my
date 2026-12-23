@@ -5,6 +5,9 @@
 - Added Claude Code plugin manifest and marketplace entry.
 - README now documents Claude Code plugin installation and namespaced invocation.
 
+- Redesigned both examples and the showcase around ruled ledgers, numbered receipt stubs, and the A4 document, and replaced the preview illustration with real screenshots.
+- Bundled Poppins and Inter for the examples.
+- Added rules and govlint warnings for nested boxes and fonts that are named but not loaded.
 - Report example now prints only the A4 document, with a demo label, instead of the whole application.
 - Fixed mobile overflow in the report example and mobile record blocks in the Badan Khairat example.
 - Fixed govlint failing Vue and Blade components for missing page metadata.

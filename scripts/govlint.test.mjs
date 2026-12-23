@@ -46,6 +46,15 @@ test('React files are checked', () => {
   }
 });
 
+test('boxed sections inside boxed sections and unloaded fonts are reported', () => {
+  const page = (css, body) => `<html lang="ms"><head><meta name="viewport" content="width=device-width"><title>Ujian</title><style>${css}</style></head><body>${body}</body></html>`;
+  const box = '.panel,.diff{border:1px solid;border-radius:8px}';
+  assert.deepEqual(lint('nested.html', page(box, '<section class="panel"><div><article class="diff"></article></div></section>')).rules, ['nested-card']);
+  assert.deepEqual(lint('siblings.html', page(box, '<section class="panel"></section><article class="diff"></article>')).rules, []);
+  assert.deepEqual(lint('font.html', page('body{font-family:Inter,sans-serif}', '')).rules, ['font-not-loaded']);
+  assert.deepEqual(lint('loaded.html', page('@font-face{font-family:Inter;src:url(a.woff2)}body{font-family:Inter}', '')).rules, []);
+});
+
 test('missing path gives a clear error', () => {
   const result = lint('missing.html');
   assert.equal(result.status, 2);

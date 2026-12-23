@@ -8,9 +8,11 @@ GovStyle MY combines MYDS-inspired foundations with anti-AI-slop discipline for 
 2. **Internal systems** for staff and government clients, where records, roles, audit, and print matter more than a hero section.
 3. **Community services** such as Badan Khairat, mosque, and association systems that need a familiar government style without pretending to be the government.
 
-![GovStyle MY preview illustration](docs/preview.svg)
+![Report example: a draft A4 document on the left with numbered changes, and the review of each change on the right](docs/sistem-laporan.png)
 
-*Preview illustration, not a screenshot. Live examples are linked below.*
+![Badan Khairat example: one claim waiting for a document, above a ruled ledger of records needing action](docs/badan-khairat.png)
+
+*Screenshots of the bundled examples. All records are demo data.*
 
 > Unofficial project. GovStyle MY is not made, endorsed, or maintained by GovTech Malaysia, Jabatan Digital Negara, or any Malaysian government agency. Using this skill does not prove MYDS or SPLaSK compliance.
 
@@ -85,7 +87,7 @@ Rules that never ship broken:
 Defaults AI models fall into, blocked unless there is a recorded reason:
 
 - Gradient heroes, glass panels, glowing blobs, and bento grids for ordinary records.
-- Cards inside cards.
+- Cards inside cards, boxes around every section, and rows of equal stat cards.
 - Tracked capital eyebrows above every heading.
 - One coloured word in a headline.
 - Fake statistics, invented testimonials, and smiling stock-photo people.
@@ -116,7 +118,7 @@ node skills/govstyle-my/scripts/govlint.mjs examples/sistem-laporan/index.html
 node skills/govstyle-my/scripts/govlint.mjs ./src
 ```
 
-`govlint` checks for decorative gradients, emoji icons, unofficial government marks, missing demo labels, images without alternative text, unlabelled inputs, removed focus outlines, `transition: all`, `100vw` overflow risk, and missing language, viewport, or title metadata.
+`govlint` checks for decorative gradients, emoji icons, unofficial government marks, missing demo labels, images without alternative text, unlabelled inputs, removed focus outlines, `transition: all`, `100vw` overflow risk, boxes nested inside boxes, Poppins or Inter named but never loaded, and missing language, viewport, or title metadata.
 
 Use `--official` only when the project has authority to use official government identity:
 
@@ -143,7 +145,6 @@ govstyle-my/
 │   ├── validate-skill.mjs
 │   └── govlint.test.mjs
 ├── site/index.html
-├── docs/preview.svg
 ├── skills/
 │   └── govstyle-my/
 │       ├── SKILL.md
@@ -157,11 +158,14 @@ govstyle-my/
 │       └── scripts/
 │           └── govlint.mjs
 ├── examples/
+│   ├── fonts/
 │   ├── badan-khairat/
 │   └── sistem-laporan/
 ├── eval/
 │   └── prompts.md
 └── docs/
+    ├── badan-khairat.png
+    ├── sistem-laporan.png
     └── publishing.md
 ```
 

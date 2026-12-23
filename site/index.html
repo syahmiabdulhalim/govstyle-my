@@ -3,75 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GovStyle MY — contoh dan perbandingan</title>
+<title>GovStyle MY: skill antara muka gaya kerajaan Malaysia</title>
 <style>
-  :root{--bg:248 249 250;--surface:255 255 255;--text:17 24 39;--muted:107 114 128;--border:229 231 235;--primary:29 78 216;--warning-bg:255 251 235;--warning-text:146 64 14;--focus:37 99 235}
+  @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(../examples/fonts/inter-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(../examples/fonts/inter-latin-500-normal.woff2) format("woff2")}
+  @font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(../examples/fonts/inter-latin-600-normal.woff2) format("woff2")}
+  @font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(../examples/fonts/poppins-latin-500-normal.woff2) format("woff2")}
+  :root{--paper:245 244 239;--surface:255 255 255;--text:27 29 27;--second:75 78 73;--muted:97 100 94;--line:216 215 207;--accent:27 84 60}
   *{box-sizing:border-box}
-  body{margin:0;background:rgb(var(--bg));color:rgb(var(--text));font-family:Inter,system-ui,sans-serif;line-height:1.5}
-  .demo{background:rgb(var(--text));color:#fff;text-align:center;padding:8px 16px;font-size:14px;font-weight:600}
-  .wrap{width:min(1120px,100% - 36px);margin:auto;padding:40px 0 64px}
-  h1,h2{font-family:Poppins,Inter,sans-serif;line-height:1.25;margin:0 0 10px}
-  h1{font-size:40px}h2{font-size:26px;margin-top:40px}
-  p{margin:0}.lead{color:rgb(var(--muted));max-width:760px;font-size:18px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
-  .panel{background:rgb(var(--surface));border:1px solid rgb(var(--border));border-radius:12px;padding:24px}
-  .bad{color:rgb(var(--muted))}
-  .tag{display:inline-block;padding:3px 10px;border-radius:999px;background:rgb(var(--warning-bg));color:rgb(var(--warning-text));font-weight:600;font-size:14px}
-  .btn{display:inline-flex;min-height:44px;align-items:center;padding:10px 16px;border-radius:8px;background:rgb(var(--primary));color:#fff;text-decoration:none;font-weight:600;margin-top:16px}
-  a{color:rgb(var(--primary))}
-  a:focus-visible{outline:3px solid rgb(var(--focus));outline-offset:2px}
-  ul{padding-left:20px}
-  @media(max-width:767px){h1{font-size:32px}.grid{grid-template-columns:1fr}}
-  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+  html,body{overflow-x:clip}
+  body{margin:0;background:rgb(var(--paper));color:rgb(var(--text));font:400 17px/28px Inter,system-ui,sans-serif}
+  .demo{background:rgb(var(--text));color:rgb(var(--surface));text-align:center;padding:8px 20px;font-size:14px;line-height:20px}
+  .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+  h1,h2{font-family:Poppins,Inter,sans-serif;font-weight:500;margin:0}
+  h1{font-size:48px;line-height:56px;letter-spacing:-.01em;text-wrap:balance}
+  h2{font-size:28px;line-height:36px}
+  p{margin:0}
+  .name{font:500 18px/24px Poppins,Inter,sans-serif;padding:24px 0}
+  .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;padding:32px 0 80px}
+  .hero p{margin-top:20px;color:rgb(var(--second))}
+  .shot{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 1px 2px rgb(var(--text)/.16),0 16px 40px rgb(var(--text)/.1)}
+  .hero .shot{width:760px;max-width:none}
+  .links{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:32px}
+  a{color:rgb(var(--accent));text-underline-offset:4px}
+  .btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:6px;background:rgb(var(--accent));color:rgb(var(--surface));text-decoration:none;font-weight:500}
+  a:focus-visible{outline:3px solid rgb(var(--accent));outline-offset:3px}
+  .install{margin-top:32px;padding-top:16px;border-top:2px dashed rgb(var(--line));font-size:14px;line-height:20px;color:rgb(var(--muted))}
+  code{display:block;margin-top:4px;font:400 14px/24px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:rgb(var(--text));overflow-wrap:anywhere}
+  .khairat{background:rgb(var(--accent));color:rgb(var(--surface));padding:80px 0}
+  .khairat .wrap{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:56px;align-items:center}
+  .khairat p{margin:16px 0 24px}
+  .khairat a{color:inherit}.khairat a:focus-visible{outline-color:rgb(var(--surface))}
+  .compare{padding:80px 0}
+  table{width:100%;border-collapse:collapse;margin-top:24px;border-bottom:3px double rgb(var(--text))}
+  th,td{padding:16px 24px 16px 0;text-align:left;vertical-align:top;border-bottom:1px solid rgb(var(--line))}
+  thead th{font-weight:500;border-top:1px solid rgb(var(--text));border-bottom-color:rgb(var(--text));padding-block:12px}
+  th:first-child,td:first-child{width:42%;color:rgb(var(--muted));border-right:2px dashed rgb(var(--line))}
+  th:last-child,td:last-child{padding-left:24px}
+  footer{border-top:1px solid rgb(var(--line));padding:32px 0 48px;color:rgb(var(--second));font-size:15px;line-height:24px}
+  footer p{max-width:720px}
+  @media(max-width:1023px){.hero,.khairat .wrap{grid-template-columns:1fr;gap:40px}.hero .shot{width:100%}.khairat .text{order:-1}}
+  @media(max-width:767px){h1{font-size:34px;line-height:42px}h2{font-size:24px;line-height:32px}.hero{padding:8px 0 56px}.khairat,.compare{padding:56px 0}th,td{padding-right:12px}th:last-child,td:last-child{padding-left:12px}th:first-child,td:first-child{width:46%}table{font-size:15px;line-height:24px}}
 </style>
 </head>
 <body>
-<div class="demo">DEMO — ilustrasi dan data contoh. Bukan laman rasmi kerajaan.</div>
-<main class="wrap">
-  <h1>GovStyle MY</h1>
-  <p class="lead">Skill design gaya kerajaan Malaysia yang menolak rupa SaaS generik. Queue jelas, status ditulis penuh, peranan asing, bukti disemak, dokumen dipratonton sebelum cetak.</p>
-
-  <h2>Perbandingan arah design</h2>
-  <div class="grid">
-    <section class="panel bad" aria-labelledby="beforeTitle">
-      <h2 id="beforeTitle" style="margin-top:0">Generic SaaS</h2>
-      <p><strong>Supercharge your workflow</strong></p>
-      <ul>
-        <li>Hero besar, statistik rekaan, kad terapung.</li>
-        <li>Status hanya titik warna.</li>
-        <li>Butang “Get started” tanpa hasil yang jelas.</li>
-        <li>Tiada audit, kelulusan atau print gating.</li>
-      </ul>
-    </section>
-    <section class="panel" aria-labelledby="afterTitle">
-      <h2 id="afterTitle" style="margin-top:0">GovStyle MY</h2>
-      <p><strong>Laporan tiket bulanan · LAP-2026-12-TKT</strong></p>
-      <p style="margin-top:10px"><span class="tag">Menunggu semakan diff</span></p>
-      <ul>
-        <li>119/120 tiket dalam SLA, disahkan rekod sumber.</li>
-        <li>Penyedia, Penyemak dan Pelulus asing.</li>
-        <li>Pratonton A4 bertanda DRAF sebelum cetak.</li>
-        <li>Setiap keputusan masuk rekod audit.</li>
-      </ul>
+<div class="demo">DEMO: semua rekod dalam contoh ialah data contoh. Bukan laman rasmi kerajaan</div>
+<main>
+  <div class="wrap">
+    <p class="name">GovStyle MY</p>
+    <section class="hero">
+      <div>
+        <h1>Skrin untuk rekod yang perlu disemak, diluluskan dan dicetak</h1>
+        <p>Skill design gaya kerajaan Malaysia untuk Claude Code, Codex, Cursor dan OpenCode. Status ditulis penuh, peranan diasingkan, bukti disemak dan dokumen dipratonton sebelum cetak.</p>
+        <div class="links">
+          <a class="btn" href="../examples/sistem-laporan/index.html">Buka contoh sistem laporan</a>
+        </div>
+        <div class="install">Pasang untuk semua projek<code>npx skills add syahmiAbdulHalim/govstyle-my -g</code></div>
+      </div>
+      <img class="shot" src="../docs/sistem-laporan.png" width="1280" height="960" alt="Contoh sistem laporan: dokumen A4 bertanda DRAF di kiri, butiran dan perubahan untuk disemak di kanan">
     </section>
   </div>
 
-  <h2>Contoh hidup</h2>
-  <div class="grid">
-    <section class="panel">
-      <h2 style="margin-top:0">Badan Khairat</h2>
-      <p>Mode komuniti untuk AJK: ahli tempoh ihsan, yuran belum disahkan dan tuntutan menunggu dokumen.</p>
-      <a class="btn" href="../examples/badan-khairat/index.html">Buka contoh Badan Khairat</a>
-    </section>
-    <section class="panel">
-      <h2 style="margin-top:0">Sistem laporan</h2>
-      <p>Mode sistem dalaman: queue, diff, merge konflik, bukti redaksi, pratonton dokumen dan kelulusan cetak.</p>
-      <a class="btn" href="../examples/sistem-laporan/index.html">Buka contoh sistem laporan</a>
-    </section>
-  </div>
+  <section class="khairat">
+    <div class="wrap">
+      <img class="shot" src="../docs/badan-khairat.png" width="1280" height="960" alt="Contoh Badan Khairat: tuntutan BK-0104 menunggu bukti hubungan, diikuti lejar rekod yang memerlukan tindakan">
+      <div class="text">
+        <h2>Badan Khairat</h2>
+        <p>Mod komuniti untuk AJK: tuntutan menunggu dokumen, ahli dalam tempoh ihsan dan yuran belum disahkan.</p>
+        <a href="../examples/badan-khairat/index.html">Buka contoh Badan Khairat</a>
+      </div>
+    </div>
+  </section>
 
-  <h2>Nota jujur</h2>
-  <p>GovStyle MY ialah projek tidak rasmi yang diinspirasikan oleh MYDS. Ia bukan dibuat atau disahkan oleh GovTech Malaysia atau mana-mana agensi kerajaan, dan penggunaannya tidak membuktikan pematuhan MYDS atau SPLaSK.</p>
+  <section class="wrap compare">
+    <h2 id="compareTitle">Apa yang berbeza daripada templat SaaS</h2>
+    <table aria-labelledby="compareTitle">
+      <thead><tr><th scope="col">Templat SaaS</th><th scope="col">GovStyle MY</th></tr></thead>
+      <tbody>
+        <tr><td>Hero besar, statistik rekaan, kad terapung</td><td>Rekod yang perlu tindakan, dengan angka yang disahkan rekod sumber</td></tr>
+        <tr><td>Status hanya titik warna</td><td>Status ditulis penuh, contohnya “Menunggu semakan perubahan”</td></tr>
+        <tr><td>Butang “Get started” tanpa hasil yang jelas</td><td>Butang menamakan hasil, contohnya “Luluskan untuk cetak”</td></tr>
+        <tr><td>Tiada audit, kelulusan atau kawalan cetakan</td><td>Penyedia, Penyemak dan Pelulus diasingkan. Setiap keputusan masuk rekod audit</td></tr>
+      </tbody>
+    </table>
+  </section>
 </main>
+<footer>
+  <div class="wrap"><p>GovStyle MY ialah projek tidak rasmi yang diinspirasikan oleh MYDS. Ia bukan dibuat atau disahkan oleh GovTech Malaysia atau mana-mana agensi kerajaan, dan penggunaannya tidak membuktikan pematuhan MYDS atau SPLaSK.</p></div>
+</footer>
 </body>
 </html>

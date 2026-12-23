@@ -54,7 +54,8 @@ These are defaults AI models fall into. Break one only with a recorded reason ti
 
 - No gradient hero, glass panel, glowing blob, or decorative colour wash.
 - No bento grid for ordinary records.
-- No card inside a card.
+- No card inside a card, and no box around every section. When every block has the same border and radius, staff cannot see which one needs a decision. Separate sections with a rule and space. Keep a boxed surface for something that is a separate object, such as the printed page or the one record being decided.
+- No row of equal stat cards above a queue. Put the counts in one line of links so the record that needs action is on the first screen.
 - No tracked capital eyebrow above every heading.
 - No single coloured word in a headline.
 - No fake statistics, invented testimonials, avatar stacks, or smiling stock-photo people.
@@ -68,9 +69,9 @@ These are defaults AI models fall into. Break one only with a recorded reason ti
 
 Craft detail that should be answered, but never blocks a ship on its own.
 
-- Poppins headings and Inter body text, with body text at 16px for public use and no smaller than 14px in dense internal tables.
+- Poppins headings and Inter body text, with body text at 16px for public use and no smaller than 14px in dense internal tables. Load the font files. A family that is only named falls back to the system font on most office computers.
 - Content caps at 1280px on the MYDS 12-8-4 grid. Long reading text caps at 640px.
-- Semantic colour tokens drive the interface. No guessed official blue.
+- Semantic colour tokens drive the interface. No guessed official blue. In community mode the accent comes from the body's own identity, not a default blue.
 - Corners stay within 4px to 14px. Borders and spacing carry hierarchy before shadows do.
 - Headings, filters, tables, forms, and buttons share alignment edges and one spacing scale.
 - Copy is plain, specific, and verb first. Abbreviations are explained on first use.

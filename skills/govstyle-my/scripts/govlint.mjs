@@ -40,6 +40,32 @@ function lineOf(content, index) {
   return content.slice(0, index).split('\n').length;
 }
 
+// shortcut: reads single-class rules in the page's own <style> only, use a rendered check for external CSS or utility classes.
+function findNestedCard(content) {
+  const css = [...content.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map((match) => match[1]).join('\n');
+  const boxed = new Set();
+  for (const [, selectors, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (!/(?:^|;)\s*border\s*:\s*(?!0|none)/.test(body) || !/border-radius\s*:/.test(body)) continue;
+    for (const selector of selectors.split(',')) {
+      const name = selector.trim().match(/^\.([\w-]+)$/)?.[1];
+      if (name) boxed.add(name);
+    }
+  }
+  const stack = [];
+  for (const match of content.matchAll(/<(\/?)(div|section|article|aside)\b([^>]*)>/gi)) {
+    if (match[1]) {
+      stack.pop();
+      continue;
+    }
+    const classes = match[3].match(/\bclass=["']([^"']*)["']/i)?.[1].split(/\s+/) ?? [];
+    const inner = classes.find((name) => boxed.has(name));
+    const outer = stack.findLast(Boolean);
+    if (inner && outer) return { inner, outer, index: match.index };
+    stack.push(inner);
+  }
+  return null;
+}
+
 for (const target of targets) {
   let files;
   try {
@@ -136,6 +162,16 @@ for (const target of targets) {
           report('WARN', file, 'table-caption', `Table near line ${lineOf(content, match.index)} has no caption or accessible label.`);
         }
       }
+    }
+
+    if (isPage) {
+      const fontNames = /font(?:-family)?\s*:[^;}]*\b(?:poppins|inter)\b/.test(lower);
+      const loadsFonts = /@font-face|@import|rel=["']?stylesheet|@vite|<script[^>]+src=/.test(lower);
+      if (fontNames && !loadsFonts) {
+        report('WARN', file, 'font-not-loaded', 'Poppins or Inter is named but never loaded, so most users will see a system font.');
+      }
+      const nested = findNestedCard(content);
+      if (nested) report('WARN', file, 'nested-card', `Boxed ".${nested.inner}" sits inside boxed ".${nested.outer}" near line ${lineOf(content, nested.index)}. Separate it with a rule or spacing.`);
     }
 
     const hexCount = (content.match(/#[0-9a-f]{3,8}\b/gi) || []).length;
